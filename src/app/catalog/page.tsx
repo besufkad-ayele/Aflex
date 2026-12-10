@@ -4,6 +4,8 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { PageFrame, SectionTitle } from "@/components/page-primitives";
 import { programDetails } from "@/lib/programs-data";
+import { useSiteLocale } from "@/hooks/use-site-locale";
+import { t } from "@/lib/i18n-messages";
 
 const catalogOfferings = [
   ...programDetails.map((p) => ({
@@ -42,6 +44,7 @@ const catalogOfferings = [
 ];
 
 export default function Catalog() {
+  const locale = useSiteLocale();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("all");
 
@@ -77,9 +80,10 @@ export default function Catalog() {
   return (
     <PageFrame 
       active="Catalog" 
-      crumb="Catalog" 
-      title="Training Catalog" 
-      intro="Browse current and upcoming leadership offerings at the Sululta campus and hybrid formats."
+      crumb={t(locale, "catalog.eyebrow")}
+      title={t(locale, "catalog.title")}
+      intro={t(locale, "catalog.lead")}
+      locale={locale}
     >
       <section className="section">
         <div className="container">
@@ -172,4 +176,4 @@ export default function Catalog() {
       </section>
     </PageFrame>
   );
-}
+}

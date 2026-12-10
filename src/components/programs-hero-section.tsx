@@ -1,9 +1,18 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { copy, type Locale } from "@/lib/i18n";
+import { useSiteLocale } from "@/hooks/use-site-locale";
+import { t } from "@/lib/i18n-messages";
 
-export function ProgramsHeroSection() {
+export function ProgramsHeroSection({ locale }: { locale?: Locale } = {}) {
+  const resolved = useSiteLocale(locale ?? "en");
+  const text = copy[resolved].programs;
+  const home = copy[resolved].nav[0];
+
   return (
-    <section className="programs-hero" aria-label="Programs and research">
+    <section className="programs-hero" aria-label={text.title}>
       <div className="programs-hero-media" aria-hidden="true">
         <Image
           fill
@@ -19,31 +28,23 @@ export function ProgramsHeroSection() {
 
       <div className="container programs-hero-content">
         <span className="mono programs-hero-breadcrumb">
-          HOME <b>/</b> PROGRAMS
+          {home} <b>/</b> {text.eyebrow}
         </span>
         <p className="programs-hero-brand">AFLEX</p>
-        <h1>
-          Programs &amp;<br />
-          <em>Research</em>
-        </h1>
-        <p className="programs-hero-lead">
-          Transformative curricula, policy research, and consulting that reshape
-          African organizational and leadership culture.
-        </p>
+        <h1>{text.title}</h1>
+        <p className="programs-hero-lead">{text.lead}</p>
         <div className="button-row">
           <Link className="button button-primary" href="#offer">
-            Explore training <span>↗</span>
+            {t(resolved, "programs.exploreTraining")} <span>↗</span>
           </Link>
           <Link className="button button-outline light" href="#pan-africanism">
-            Pan-Africanism research <span>↗</span>
+            {t(resolved, "programs.panResearchCta")} <span>↗</span>
           </Link>
         </div>
       </div>
 
       <div className="programs-hero-caption mono">
-        RESEARCH PROJECT · PAN-AFRICANISM
-        <br />
-        FOUNDING SUMMIT ARCHIVE
+        {t(resolved, "programs.heroCaption")}
       </div>
     </section>
   );

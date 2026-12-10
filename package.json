@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:migrate:media": "node scripts/apply-media-migration.mjs"
+    "db:migrate:media": "node scripts/apply-media-migration.mjs",
+    "db:migrate:events": "node scripts/apply-faqs-events-migration.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

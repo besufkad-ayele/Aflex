@@ -1,9 +1,9 @@
 export const locales = ["en", "am", "om", "so", "ti", "sw", "ha", "yo"] as const;
 export type Locale = (typeof locales)[number];
 
-/** Locales offered in the public language picker this launch phase. */
-export const activeLocales = ["en", "am"] as const;
-export type ActiveLocale = (typeof activeLocales)[number];
+/** Locales offered in the public language picker. */
+export const activeLocales = locales;
+export type ActiveLocale = Locale;
 
 /**
  * Path roots that have a real `/[locale]/…` implementation.
@@ -199,8 +199,8 @@ export const copy: Record<Locale, LocaleCopy> = {
   },
 
   am: {
-    nav: ["መነሻ", "ስለ AFLEX", "ፕሮግራሞች", "ዜና እና ዝግጅቶች", "ጋለሪ", "ያግኙን"],
-    utility: ["የመስመር ላይ ትምህርት", "ቤተ መጻሕፍት", "FAQ", "የካምፓስ ካርታ", "ቦታዎች"],
+    nav: ["መነሻ", "ስለ AFLEX", "ፕሮግራሞች", "ዜና እና ዝግጅቶች", "ሚዲያ", "ያግኙን"],
+    utility: ["የመስመር ላይ ትምህርት", "ቤተ መጻሕፍት", "ተደጋጋሚ ጥያቄዎች", "የካምፓስ ካርታ", "ቦታዎች"],
     home: {
       eyebrow: "የአፍሪካ የአመራር ልህቀት አካዳሚ · AFLEX",
       title: "የአፍሪካ",
@@ -272,7 +272,7 @@ export const copy: Record<Locale, LocaleCopy> = {
   },
 
   om: {
-    nav: ["Fuula Jalqabaa", "Waa'ee AFLEX", "Sagantaalee", "Oduu fi Taateewwan", "Gaalarii", "Nu Qunnamaa"],
+    nav: ["Fuula Jalqabaa", "Waa'ee AFLEX", "Sagantaalee", "Oduu fi Taateewwan", "Miidiyaa", "Nu Qunnamaa"],
     utility: ["Barnoota Sarara", "Mana Kitaabaa", "FAQ", "Kaampaasii", "Carraawwan Hojii"],
     home: {
       eyebrow: "AKKAADAAMII OLAANUMMAA HOGGANSAA AFRIKAA · AFLEX",
@@ -418,7 +418,7 @@ export const copy: Record<Locale, LocaleCopy> = {
   },
 
   ti: {
-    nav: ["መበገሲ ገጽ", "ብዛዕባ AFLEX", "መደባት", "ዜናን ፍጻመታትን", "ጋለሪ", "ርኸቡና"],
+    nav: ["መበገሲ ገጽ", "ብዛዕባ AFLEX", "መደባት", "ዜናን ፍጻመታትን", "ሚድያ", "ርኸቡና"],
     utility: ["ኦንላይን ትምህርቲ", "ቤተ መጻሕፍቲ", "FAQ", "ካምፓስ", "ስራታት"],
     home: {
       eyebrow: "ኣካዳሚ ልዑላውነት መራሕነት ኣፍሪቃ · AFLEX",
@@ -491,7 +491,7 @@ export const copy: Record<Locale, LocaleCopy> = {
   },
 
   sw: {
-    nav: ["Mwanzo", "Kuhusu AFLEX", "Programu", "Habari na Matukio", "Matunzio", "Wasiliana Nasi"],
+    nav: ["Mwanzo", "Kuhusu AFLEX", "Programu", "Habari na Matukio", "Media", "Wasiliana Nasi"],
     utility: ["Mafunzo Mtandaoni", "Maktaba", "FAQ", "Ramani ya Kampasi", "Nafasi za Kazi"],
     home: {
       eyebrow: "CHUO CHA UBORA WA UONGOZI WA AFRIKA · AFLEX",
@@ -564,7 +564,7 @@ export const copy: Record<Locale, LocaleCopy> = {
   },
 
   ha: {
-    nav: ["Gida", "Game da AFLEX", "Shirye-shirye", "Labarai da Abubuwan da suka faru", "Gidan Hoto", "Tuntube Mu"],
+    nav: ["Gida", "Game da AFLEX", "Shirye-shirye", "Labarai da Abubuwan da suka faru", "Media", "Tuntube Mu"],
     utility: ["Koyon Kan Layi", "Dakin Karatu", "FAQ", "Taswirar Harabar", "Ayyuka"],
     home: {
       eyebrow: "KWALEJIN FIFIKON SHUGABANCI NA AFIRKA · AFLEX",
@@ -637,7 +637,7 @@ export const copy: Record<Locale, LocaleCopy> = {
   },
 
   yo: {
-    nav: ["Ile", "Nipa AFLEX", "Awọn Eto", "Awọn Iroyin ati Awọn Iṣẹlẹ", "Àwòrán", "Kan si Wa"],
+    nav: ["Ile", "Nipa AFLEX", "Awọn Eto", "Awọn Iroyin ati Awọn Iṣẹlẹ", "Media", "Kan si Wa"],
     utility: ["Ẹkọ lori Ayelujara", "Ile-ikawe", "FAQ", "Maapu Ile-ẹkọ", "Awọn Iṣẹ"],
     home: {
       eyebrow: "ILÉ-Ẹ̀KỌ́ GÍGA TI ÌDARÍ Ẹ̀KỌ́ AFIRIKA · AFLEX",
@@ -714,8 +714,22 @@ export function getLocale(value?: string): Locale {
   return locales.includes(value as Locale) ? (value as Locale) : "en";
 }
 
-/** Prefer an active launch locale; map inactive codes to English for UI. */
+/** Prefer a known locale; unknown codes fall back to English. */
 export function getActiveLocale(value?: string): ActiveLocale {
-  const locale = getLocale(value);
-  return isActiveLocale(locale) ? locale : "en";
+  return getLocale(value);
+}
+
+/** Short label for compact language controls. */
+export function localeShortLabel(code: Locale): string {
+  const shorts: Record<Locale, string> = {
+    en: "EN",
+    am: "አማ",
+    om: "OM",
+    so: "SO",
+    ti: "ትግ",
+    sw: "SW",
+    ha: "HA",
+    yo: "YO",
+  };
+  return shorts[code];
 }

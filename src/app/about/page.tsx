@@ -52,47 +52,60 @@ export default function About() {
       <SiteHeader active="About AFLEX" />
       <main id="main-content">
         <AboutHeroSection />
-        <AboutSectionNav />
         <AboutCeoMessage />
+        <AboutSectionNav />
         <AboutStorySection />
         <AboutHistorySection />
 
-        <section className="section vision-section about-light-section about-vision-section" id="vision">
-          <div className="container">
-            <div className="about-vision-intro">
-              <span className="eyebrow">VISION & MISSION</span>
+        <section className="section about-vision-section" id="vision">
+          <div className="container about-vision-shell">
+            <header className="about-vision-intro">
+              <span className="eyebrow">VISION &amp; MISSION</span>
               <h2>
                 A continental center of excellence for
                 <br />
                 <em>elite African leadership.</em>
               </h2>
-              <div className="about-mandate-chips" aria-label="Primary mandate areas">
-                {mandateChips.map((chip) => (
-                  <span key={chip} className="about-mandate-chip">
-                    {chip}
-                  </span>
-                ))}
-              </div>
-            </div>
+            </header>
 
-            <div className="vision-grid about-vision-grid">
-              <article className="about-light-card about-vision-card">
-                <span className="eyebrow">01 / VISION</span>
-                <h3>
+            <div className="about-vision-stage">
+              <article className="about-vision-statement">
+                <div className="about-vision-index" aria-hidden="true">
+                  <span>01</span>
+                  <small>VISION</small>
+                </div>
+                <blockquote>
                   To be the African center of excellence in leadership and to raise{" "}
                   <em>elite leaders</em> who realize African prosperity.
-                </h3>
+                </blockquote>
               </article>
-              <article className="about-light-card about-vision-card">
-                <span className="eyebrow">02 / MISSION</span>
-                <p className="lead">
-                  Provide existing and emerging African leaders with premium innovative learning, research, and collaborative experience that enables them to positively impact the lives of Africans.
+
+              <article className="about-mission-panel">
+                <div className="about-vision-index" aria-hidden="true">
+                  <span>02</span>
+                  <small>MISSION</small>
+                </div>
+                <p>
+                  Provide existing and emerging African leaders with premium innovative
+                  learning, research, and collaborative experience that enables them to
+                  positively impact the lives of Africans.
                 </p>
                 <Link href="/programs" className="about-inline-link">
                   <span>Explore leadership programs</span>
                   <span aria-hidden="true">↗</span>
                 </Link>
               </article>
+            </div>
+
+            <div className="about-mandate-rail" aria-label="Primary mandate areas">
+              {mandateChips.map((chip, index) => (
+                <div key={chip} className="about-mandate-item">
+                  <span className="mono about-mandate-num">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <strong>{chip}</strong>
+                </div>
+              ))}
             </div>
           </div>
         </section>

@@ -294,12 +294,12 @@ export default function LocalizedHomeClient({ locale, text }: LocalizedHomeClien
         {/* Upcoming Academy Events Strip */}
         <HomeEventsStrip locale={locale} />
         
-        <section className="section programs-section black-section" id="programs" style={{ background: "var(--coffee)", color: "var(--white)", overflow: "visible", paddingBottom: "60px" }}>
+        <section className="section programs-section programs-section-light" id="programs">
           <div className="container" lang={locale}>
             <div className="section-heading">
-              <span className="eyebrow" style={{ color: "var(--gold)" }}>{text.programs}</span>
-              <h2 style={{ color: "var(--white)" }}>{text.programsTitle}</h2>
-              <p style={{ color: "var(--muted-dark)" }}>{text.programsCopy}</p>
+              <span className="eyebrow">{text.programs}</span>
+              <h2>{text.programsTitle}</h2>
+              <p>{text.programsCopy}</p>
             </div>
 
             <div className="stacked-cards-container" aria-label="Flagship leadership programs">

@@ -17,9 +17,9 @@ Source: stakeholder answers, 10 Dec 2026. Public polish ships first; CMS work ru
 - **Contact**: email to supervisors + dedicated review place with roles (public polish first; wiring follows).
 
 ## Languages
-- **Amharic first** this phase.
-- Other locales: do not need full options if unfinished.
-- **Critical bugfix**: changing language must not break the site — only language/copy changes.
+- Public languages: **English, Amharic, Afaan Oromoo, Somali, Tigrinya, Kiswahili, Hausa, Yorùbá**.
+- Language switch must not break routes — chrome/copy changes; unprefixed pages use the locale cookie.
+- Prefixed routes for home/about/programs/news/campus-locator; other pages translate via cookie + message catalog.
 
 ## CMS (parallel, not public-blocking)
 - Keep improving: News, Events, Banners, Programs, Vacancies, Procurement, FAQ, Media.
@@ -42,7 +42,7 @@ Source: stakeholder answers, 10 Dec 2026. Public polish ships first; CMS work ru
 Done in public-polish slice:
 - Design-system blue/gold tokens (font loading left on Google Fonts / previous setup)
 - Scholarship removed (redirect → `/programs`; search/FAQ cleaned)
-- Language picker limited to EN/AM; no auto-redirect; stub locale routes redirect to real pages
+- Language picker offers all 8 public locales; no auto-redirect; stub locale routes redirect to real pages; chrome + page heroes translate site-wide
 - Home poster-first hero + one campus video at a time
 - Online Learning = external LMS links only (no fake login)
 - SEO: `robots.ts`, `sitemap.ts`, Open Graph defaults; `NEXT_PUBLIC_SITE_URL`

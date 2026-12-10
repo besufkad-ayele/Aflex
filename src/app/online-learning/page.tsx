@@ -3,25 +3,26 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { lmsPortals } from "@/components/online-learning-modal";
+import { useSiteLocale } from "@/hooks/use-site-locale";
+import { t } from "@/lib/i18n-messages";
+import { copy } from "@/lib/i18n";
 
 export default function OnlineLearningPage() {
+  const locale = useSiteLocale();
   return (
     <>
-      <SiteHeader active="Programs" />
-      <main id="main-content">
+      <SiteHeader active="Programs" locale={locale} />
+      <main id="main-content" lang={locale}>
         <section className="page-header blue-section">
           <div className="container">
             <span className="mono breadcrumb">
-              HOME <b>/</b> ONLINE LEARNING &amp; LMS
+              {copy[locale].nav[0]} <b>/</b> {t(locale, "online.eyebrow")}
             </span>
             <h1>
-              Online Learning &amp;
-              <br />
-              <em>Student LMS.</em>
+              {t(locale, "online.title")}
             </h1>
             <p>
-              Choose your AFLEX learning portal. You will leave this website and
-              sign in on the external LMS.
+              {t(locale, "online.lead")}
             </p>
           </div>
         </section>

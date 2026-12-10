@@ -4,6 +4,9 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/site-shell";
 import { FaqStewardAgent } from "@/components/faq-steward-agent";
+import { useSiteLocale } from "@/hooks/use-site-locale";
+import { t } from "@/lib/i18n-messages";
+import { copy } from "@/lib/i18n";
 
 interface FAQItem {
   id: string;
@@ -137,17 +140,19 @@ export default function FaqPage({ initialFaqs }: { initialFaqs?: FAQItem[] }) {
     setOpenItems({});
   };
 
+  const locale = useSiteLocale();
+
   return (
     <>
-      <SiteHeader active="Services" />
+      <SiteHeader active="Services" locale={locale} />
       <main id="main-content">
         {/* Header Banner */}
         <section className="page-header blue-section">
           <div className="container">
-            <span className="mono breadcrumb">HOME <b>/</b> FREQUENTLY ASKED QUESTIONS</span>
-            <h1 style={{ color: "#ffffff" }}>Knowledge & Guidance<br /><em>Help Center.</em></h1>
+            <span className="mono breadcrumb">{copy[locale].nav[0]} <b>/</b> {t(locale, "faq.eyebrow")}</span>
+            <h1 style={{ color: "#ffffff" }}>{t(locale, "faq.title")}</h1>
             <p style={{ color: "rgba(255,255,255,0.88)" }}>
-              Find clear answers regarding academy admissions, Sululta residential life, digital LMS access, credentials, and career appointments.
+              {t(locale, "faq.lead")}
             </p>
           </div>
         </section>

@@ -50,14 +50,27 @@ export function AboutCampusSlideshow({ locale }: AboutCampusSlideshowProps) {
     return () => clearInterval(interval);
   }, [isPlaying]);
 
+  // On slide change, restart the active clip from the beginning.
   useEffect(() => {
-    // Play current video and restart it
     const activeVid = videoRefs.current[currentSlide];
-    if (activeVid) {
-      activeVid.currentTime = 0;
-      activeVid.play().catch(() => {});
-    }
+    if (activeVid) activeVid.currentTime = 0;
   }, [currentSlide]);
+
+  // Keep video playback in sync with play/pause + active slide.
+  useEffect(() => {
+    videoRefs.current.forEach((video, index) => {
+      if (!video) return;
+      if (index === currentSlide && isPlaying) {
+        video.play().catch(() => {});
+        return;
+      }
+      video.pause();
+    });
+  }, [currentSlide, isPlaying]);
+
+  const togglePlayback = () => {
+    setIsPlaying((prev) => !prev);
+  };
 
   const visitUrl = locale ? `/${locale}/contact` : "/contact";
   const locatorUrl = "/campus-locator";
@@ -154,8 +167,9 @@ export function AboutCampusSlideshow({ locale }: AboutCampusSlideshowProps) {
             </button>
             <button
               type="button"
-              className="slideshow-nav-btn"
-              onClick={() => setIsPlaying(!isPlaying)}
+              className={`slideshow-nav-btn${isPlaying ? "" : " is-paused"}`}
+              onClick={togglePlayback}
+              aria-pressed={!isPlaying}
               aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
             >
               {isPlaying ? "❚❚" : "▶"}

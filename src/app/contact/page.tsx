@@ -5,6 +5,9 @@ import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CAMPUS_METADATA } from "@/lib/campus-data";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
+import { useSiteLocale } from "@/hooks/use-site-locale";
+import { t } from "@/lib/i18n-messages";
+import { copy } from "@/lib/i18n";
 
 function ContactInquiryForm({
   defaultProgram = "",
@@ -13,6 +16,7 @@ function ContactInquiryForm({
   defaultProgram?: string;
   subject?: string;
 }) {
+  const locale = useSiteLocale();
   const [submitted, setSubmitted] = useState(false);
   const [selectedProgram, setSelectedProgram] = useState(defaultProgram);
   const [inquiryType, setInquiryType] = useState(
@@ -27,14 +31,14 @@ function ContactInquiryForm({
   return (
     <form className="inquiry-form contact-inquiry-form" onSubmit={handleSubmit} noValidate={false}>
       <div className="contact-form-header">
-        <span className="eyebrow">SEND AN INQUIRY</span>
+        <span className="eyebrow">{t(locale, "contact.send")}</span>
         <h2>
-          Let&apos;s continue
+          {t(locale, "contact.continue")}
           <br />
-          <em>the conversation.</em>
+          <em>{t(locale, "contact.conversation")}</em>
         </h2>
         <p className="contact-form-lead">
-          Share your details below. Admissions and partnerships typically respond within two business days.
+          {t(locale, "contact.formLead")}
         </p>
       </div>
 
@@ -42,23 +46,22 @@ function ContactInquiryForm({
         <div className="form-success-banner" role="status">
           <span className="form-success-icon" aria-hidden="true">✓</span>
           <div>
-            <strong>Thank you for reaching out.</strong>
+            <strong>{t(locale, "contact.thanks")}</strong>
             <p>
-              Your inquiry has been received by the AFLEX Academy admissions &amp; partnerships team.
-              We will respond within 2 business days.
+              {t(locale, "contact.received")}
             </p>
           </div>
         </div>
       ) : null}
 
       <fieldset className="contact-form-fieldset" disabled={submitted}>
-        <legend className="contact-form-legend">Inquiry type</legend>
-        <div className="contact-type-grid" role="radiogroup" aria-label="Inquiry type">
+        <legend className="contact-form-legend">{t(locale, "contact.type")}</legend>
+        <div className="contact-type-grid" role="radiogroup" aria-label={t(locale, "contact.type")}>
           {[
-            { id: "general", label: "General", hint: "Academy questions" },
-            { id: "program", label: "Programs", hint: "Enrollment & intake" },
-            { id: "partnership", label: "Partnership", hint: "Institutions" },
-            { id: "visit", label: "Campus visit", hint: "Protocol & tours" },
+            { id: "general", label: t(locale, "contact.general"), hint: t(locale, "contact.generalHint") },
+            { id: "program", label: t(locale, "contact.programs"), hint: t(locale, "contact.programsHint") },
+            { id: "partnership", label: t(locale, "contact.partnership"), hint: t(locale, "contact.partnershipHint") },
+            { id: "visit", label: t(locale, "contact.visit"), hint: t(locale, "contact.visitHint") },
           ].map((type) => (
             <label
               key={type.id}
@@ -80,25 +83,25 @@ function ContactInquiryForm({
 
       <div className="contact-form-grid">
         <div className="contact-field">
-          <label htmlFor="name">Full name <span aria-hidden="true">*</span></label>
-          <input id="name" name="name" required placeholder="Your full name" autoComplete="name" disabled={submitted} />
+          <label htmlFor="name">{t(locale, "contact.fullName")} <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" required placeholder={t(locale, "contact.fullNamePh")} autoComplete="name" disabled={submitted} />
         </div>
         <div className="contact-field">
-          <label htmlFor="organization">Organization / Institution</label>
-          <input id="organization" name="organization" placeholder="Ministry, company, or NGO" autoComplete="organization" disabled={submitted} />
+          <label htmlFor="organization">{t(locale, "contact.organization")}</label>
+          <input id="organization" name="organization" placeholder={t(locale, "contact.organizationPh")} autoComplete="organization" disabled={submitted} />
         </div>
         <div className="contact-field">
-          <label htmlFor="email">Email address <span aria-hidden="true">*</span></label>
-          <input id="email" name="email" required type="email" placeholder="you@example.com" autoComplete="email" disabled={submitted} />
+          <label htmlFor="email">{t(locale, "contact.email")} <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" required type="email" placeholder={t(locale, "contact.emailPh")} autoComplete="email" disabled={submitted} />
         </div>
         <div className="contact-field">
-          <label htmlFor="phone">Phone / WhatsApp</label>
-          <input id="phone" name="phone" type="tel" placeholder="+251 …" autoComplete="tel" disabled={submitted} />
+          <label htmlFor="phone">{t(locale, "contact.phone")}</label>
+          <input id="phone" name="phone" type="tel" placeholder={t(locale, "contact.phonePh")} autoComplete="tel" disabled={submitted} />
         </div>
       </div>
 
       <div className="contact-field">
-        <label htmlFor="program-select">Program / Area of interest</label>
+        <label htmlFor="program-select">{t(locale, "contact.programInterest")}</label>
         <select
           id="program-select"
           name="program"
@@ -106,41 +109,41 @@ function ContactInquiryForm({
           onChange={(e) => setSelectedProgram(e.target.value)}
           disabled={submitted}
         >
-          <option value="">General institutional inquiry</option>
-          <option value="leadership-development">01 — Leadership Development Training (Short-term)</option>
-          <option value="project-wild">02 — Project WILD (Women in Leadership)</option>
-          <option value="psle">03 — Public Service Leadership Excellence (PSLE)</option>
-          <option value="research">Research &amp; Policy Advisory</option>
-          <option value="campus-visit">Campus Visit / Facility Rental</option>
-          <option value="partnership">Institutional Partnership</option>
+          <option value="">{t(locale, "contact.optGeneral")}</option>
+          <option value="leadership-development">{t(locale, "contact.optLdt")}</option>
+          <option value="project-wild">{t(locale, "contact.optWild")}</option>
+          <option value="psle">{t(locale, "contact.optPsle")}</option>
+          <option value="research">{t(locale, "contact.optResearch")}</option>
+          <option value="campus-visit">{t(locale, "contact.optVisit")}</option>
+          <option value="partnership">{t(locale, "contact.optPartnership")}</option>
         </select>
       </div>
 
       <div className="contact-field">
-        <label htmlFor="subject">Subject <span aria-hidden="true">*</span></label>
+        <label htmlFor="subject">{t(locale, "contact.subject")} <span aria-hidden="true">*</span></label>
         <input id="subject" name="subject" required defaultValue={subject} disabled={submitted} />
       </div>
 
       <div className="contact-field">
-        <label htmlFor="message">Message <span aria-hidden="true">*</span></label>
+        <label htmlFor="message">{t(locale, "contact.message")} <span aria-hidden="true">*</span></label>
         <textarea
           id="message"
           name="message"
           required
           rows={6}
-          placeholder="Tell us about your institution, preferred cohort dates, or the partnership you have in mind."
+          placeholder={t(locale, "contact.messagePh")}
           disabled={submitted}
         />
-        <span className="contact-field-hint">Include preferred dates, delegation size, or program goals if relevant.</span>
+        <span className="contact-field-hint">{t(locale, "contact.messageHint")}</span>
       </div>
 
       <div className="contact-form-footer">
         <label className="contact-consent">
           <input type="checkbox" name="consent" required disabled={submitted} />
-          <span>I agree that AFLEX may contact me regarding this inquiry.</span>
+          <span>{t(locale, "contact.consent")}</span>
         </label>
         <button type="submit" className="button button-primary contact-submit" disabled={submitted}>
-          {submitted ? "Inquiry sent" : "Send inquiry"} <span>↗</span>
+          {submitted ? t(locale, "contact.inquirySent") : t(locale, "contact.sendInquiry")} <span>↗</span>
         </button>
       </div>
     </form>
@@ -158,6 +161,7 @@ function ContactFormWrapper() {
 }
 
 export default function Contact() {
+  const locale = useSiteLocale();
   const {
     coordinates,
     elevation,
@@ -171,27 +175,27 @@ export default function Contact() {
 
   return (
     <>
-      <SiteHeader active="Contact" />
-      <main id="main-content">
+      <SiteHeader active="Contact" locale={locale} />
+      <main id="main-content" lang={locale}>
         <section className="contact-hero page-header blue-section">
           <div className="container contact-hero-grid">
             <div className="contact-hero-copy page-enter">
               <span className="mono breadcrumb">
-                HOME <b>/</b> CONTACT US
+                {copy[locale].nav[0]} <b>/</b> {t(locale, "contact.eyebrow")}
               </span>
-              <h1>Contact Us</h1>
+              <h1>{t(locale, "contact.title")}</h1>
               <p>
-                For institutional nominations, program enrollment, research partnerships, and campus visits.
+                {t(locale, "contact.lead")}
               </p>
 
               <div className="contact-hero-meta">
                 <div>
-                  <span className="mono">CAMPUS</span>
+                  <span className="mono">{t(locale, "contact.campusLabel")}</span>
                   <strong>Sululta, Oromia</strong>
                   <small>~25 km north of Addis Ababa</small>
                 </div>
                 <div>
-                  <span className="mono">COORDINATES</span>
+                  <span className="mono">{t(locale, "contact.coordinatesLabel")}</span>
                   <strong>{coordinates.formatted}</strong>
                   <small>{elevation}</small>
                 </div>
@@ -204,7 +208,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Get directions <span>↗</span>
+                  {t(locale, "contact.getDirections")} <span>↗</span>
                 </a>
                 <a
                   className="button button-outline light"
@@ -212,7 +216,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Open in Maps <span>↗</span>
+                  {t(locale, "contact.openMaps")} <span>↗</span>
                 </a>
               </div>
             </div>
@@ -235,8 +239,8 @@ export default function Contact() {
                     </svg>
                   </span>
                   <span>
-                    <strong>Get directions</strong>
-                    <small>Navigate to AFLEX</small>
+                    <strong>{t(locale, "contact.getDirections")}</strong>
+                    <small>AFLEX</small>
                   </span>
                 </a>
               </div>

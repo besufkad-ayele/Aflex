@@ -1,3 +1,32 @@
+"use client";
+
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
-export default function NotFound() { return <><SiteHeader /><main id="main-content"><section className="not-found blue-section"><div className="container"><span className="eyebrow">AFLEX / 404</span><h1>This page<br /><em>is elsewhere.</em></h1><p>The address you followed does not point to a published academy page.</p><Link className="button button-primary" href="/">Return to AFLEX <span>↗</span></Link></div></section></main><SiteFooter /></>; }
+import { useSiteLocale } from "@/hooks/use-site-locale";
+import { t } from "@/lib/i18n-messages";
+
+export default function NotFound() {
+  const locale = useSiteLocale();
+  return (
+    <>
+      <SiteHeader locale={locale} />
+      <main id="main-content" lang={locale}>
+        <section className="not-found blue-section">
+          <div className="container">
+            <span className="eyebrow">{t(locale, "notFound.eyebrow")}</span>
+            <h1>
+              {t(locale, "notFound.title")}
+              <br />
+              <em>{t(locale, "notFound.accent")}</em>
+            </h1>
+            <p>{t(locale, "notFound.copy")}</p>
+            <Link className="button button-primary" href="/">
+              {t(locale, "notFound.home")} <span>↗</span>
+            </Link>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

@@ -66,7 +66,7 @@ function ExecutiveShowcase({ leaders }: { leaders: LeaderProfile[] }) {
     <div className="leadership-strip-group executive-golden-strip executive-all-expanded" id="leadership">
       <div className="leadership-strip-header executive-showcase-header">
         <div className="leadership-badge-pill">
-          <span className="leadership-pill-dot" style={{ background: "#D4AF37", boxShadow: "0 0 8px #D4AF37" }} />
+          <span className="leadership-pill-dot" style={{ background: "var(--gold-600)", boxShadow: "0 0 8px color-mix(in srgb, var(--gold-600) 55%, transparent)" }} />
           <span>EXECUTIVE DIRECTORATE</span>
         </div>
         <h3 className="strip-title">Senior Executive Team</h3>
@@ -256,7 +256,7 @@ export function AboutLeadershipSection({ locale }: AboutLeadershipSectionProps) 
           title="AFLEX Governing Board Members"
           subtitle="Guiding legislative policy, inter-ministerial alignment, and continental alliances across Africa."
           badgeTitle="BOARD OF GOVERNORS"
-          badgeDotColor="#1e73be"
+          badgeDotColor="var(--blue-600)"
           leaders={boardMembers}
           theme="board"
           defaultActiveId="tagese-chafo"

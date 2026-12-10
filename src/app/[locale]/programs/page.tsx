@@ -27,7 +27,7 @@ export default async function LocalizedPrograms({ params }: LocalizedProgramsPro
     <>
       <SiteHeader active="Programs" locale={locale} />
       <main id="main-content" lang={locale}>
-        <ProgramsHeroSection />
+        <ProgramsHeroSection locale={locale} />
 
         <section
           className="section programs-offer-section"

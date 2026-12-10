@@ -3,6 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/site-shell";
+import { useSiteLocale } from "@/hooks/use-site-locale";
+import { t } from "@/lib/i18n-messages";
+import { copy } from "@/lib/i18n";
 import { type Vacancy } from "@/lib/vacancies-data";
 
 export default function VacancyHubPage({ vacancies }: { vacancies: Vacancy[] }) {
@@ -77,17 +80,19 @@ export default function VacancyHubPage({ vacancies }: { vacancies: Vacancy[] }) 
     }
   ];
 
+  const locale = useSiteLocale();
+
   return (
     <>
-      <SiteHeader active="Services" />
+      <SiteHeader active="Services" locale={locale} />
       <main id="main-content">
         {/* Hero Section */}
         <section className="page-header blue-section">
           <div className="container">
-            <span className="mono breadcrumb">HOME <b>/</b> CAREERS & APPOINTMENTS</span>
-            <h1>Careers at AFLEX &<br /><em>Faculty Appointments.</em></h1>
+            <span className="mono breadcrumb">{copy[locale].nav[0]} <b>/</b> {t(locale, "vacancy.eyebrow")}</span>
+            <h1>{t(locale, "vacancy.title")}</h1>
             <p>
-              Join a premier federal academy dedicated to transforming public leadership, institutional capability, and Africa&apos;s governance renaissance.
+              {t(locale, "vacancy.lead")}
             </p>
 
             {/* Quick Metrics Strip */}

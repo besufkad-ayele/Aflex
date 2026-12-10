@@ -14,6 +14,8 @@ import type {
   SocialPlatform,
 } from "@/lib/media-hub";
 import { socialChannels } from "@/lib/social-links";
+import { useSiteLocale } from "@/hooks/use-site-locale";
+import { t } from "@/lib/i18n-messages";
 
 interface MediaPageClientProps {
   items: PublicMediaItem[];
@@ -30,6 +32,7 @@ export function MediaPageClient({
   socialPosts,
   initialTab = "photos",
 }: MediaPageClientProps) {
+  const locale = useSiteLocale();
   const [activeTab, setActiveTab] = useState<MediaTab>(initialTab);
   const [activeAlbum, setActiveAlbum] = useState("All albums");
   const [selected, setSelected] = useState<PublicMediaItem | null>(null);
@@ -63,25 +66,25 @@ export function MediaPageClient({
 
   return (
     <>
-      <SiteHeader active="Media" />
+      <SiteHeader active="Media" locale={locale} />
       <main id="main-content">
         <GalleryHeroSection />
 
         <section className="section gallery-archive-section media-hub-section" id="archive">
           <div className="container">
             <SectionTitle
-              eyebrow="MEDIA HUB"
+              eyebrow={t(locale, "media.eyebrow")}
               title={
                 <>
-                  Photos, video &amp;
+                  {t(locale, "media.title")}
                   <br />
-                  <em>social updates.</em>
+                  <em>{t(locale, "media.accent")}</em>
                 </>
               }
-              copy="Browse the AFLEX archive, then switch to TikTok, Facebook, or YouTube for the latest academy posts—managed from the CMS."
+              copy={t(locale, "media.lead")}
             />
 
-            <div className="media-hub-tabs" role="tablist" aria-label="Media channels">
+            <div className="media-hub-tabs" role="tablist" aria-label={t(locale, "media.tabs")}>
               <button
                 type="button"
                 role="tab"
@@ -303,7 +306,7 @@ export function MediaPageClient({
         <section className="section media-social-directory-section" id="social">
           <div className="container">
             <SectionTitle
-              eyebrow="FOLLOW AFLEX"
+              eyebrow={t(locale, "media.follow")}
               title={
                 <>
                   Social channels
@@ -354,7 +357,7 @@ export function MediaPageClient({
                             document.getElementById("archive")?.scrollIntoView({ behavior: "smooth", block: "start" });
                           }}
                         >
-                          <span>View in Media</span>
+                          <span>{t(locale, "media.viewInMedia")}</span>
                           <span>↑</span>
                         </button>
                       ) : null}
@@ -369,7 +372,7 @@ export function MediaPageClient({
         <section className="section downloads-section">
           <div className="container">
             <SectionTitle
-              eyebrow="PUBLICATIONS & MEDIA"
+              eyebrow={t(locale, "media.publications")}
               title={
                 <>
                   Official documents &amp;

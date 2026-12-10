@@ -22,7 +22,7 @@ export default async function LocalizedAbout({ params }: PageProps) {
     <>
       <SiteHeader active="About AFLEX" locale={locale} />
       <main id="main-content" lang={locale}>
-        <AboutHeroSection />
+        <AboutHeroSection locale={locale} />
         <AboutCeoMessage />
 
         <section className="story-section black-section" id="story">

@@ -4,6 +4,9 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { SiteHeader, SiteFooter } from "@/components/site-shell";
+import { useSiteLocale } from "@/hooks/use-site-locale";
+import { t } from "@/lib/i18n-messages";
+import { copy } from "@/lib/i18n";
 import { libraryResources as resources } from "@/lib/library-data";
 
 const CATEGORY_ALIASES: Record<string, string> = {
@@ -91,17 +94,19 @@ export default function LibraryPage() {
     }
   ];
 
+  const locale = useSiteLocale();
+
   return (
     <>
-      <SiteHeader active="Services" />
+      <SiteHeader active="Services" locale={locale} />
       <main id="main-content">
         {/* Header Banner */}
         <section className="page-header blue-section">
           <div className="container">
-            <span className="mono breadcrumb">HOME <b>/</b> LIBRARY & RESEARCH REPOSITORY</span>
-            <h1>Knowledge for Africa&apos;s<br /><em>Renaissance.</em></h1>
+            <span className="mono breadcrumb">{copy[locale].nav[0]} <b>/</b> {t(locale, "library.eyebrow")}</span>
+            <h1>{t(locale, "library.title")}</h1>
             <p>
-              The AFLEX Library & Knowledge Center serves as the continental intellectual repository for statecraft, public administration, historical treaties, and policy advisory studies.
+              {t(locale, "library.lead")}
             </p>
 
             <div style={{ display: "flex", gap: "24px", marginTop: "28px", flexWrap: "wrap" }}>

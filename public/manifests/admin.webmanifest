@@ -1,0 +1,34 @@
+{
+  "id": "/admin?app=admin",
+  "name": "AFLEX Admin Console",
+  "short_name": "AFLEX Admin",
+  "description": "AFLEX Academy CMS and administrative console.",
+  "start_url": "/admin?source=pwa-admin",
+  "scope": "/admin",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#021024",
+  "theme_color": "#021024",
+  "lang": "en",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

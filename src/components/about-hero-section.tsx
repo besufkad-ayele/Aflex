@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { aboutHeroSlides } from "@/lib/gallery-data";
+import { copy, type Locale } from "@/lib/i18n";
+import { useSiteLocale } from "@/hooks/use-site-locale";
+import { t } from "@/lib/i18n-messages";
 
 const SLIDE_INTERVAL_MS = 3000;
 
@@ -14,7 +17,9 @@ const collageTiles = [
   { shape: "arch", top: "62%", left: "78%", size: 120 },
 ];
 
-export function AboutHeroSection() {
+export function AboutHeroSection({ locale }: { locale?: Locale } = {}) {
+  const resolved = useSiteLocale(locale ?? "en");
+  const text = copy[resolved].about;
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -78,22 +83,18 @@ export function AboutHeroSection() {
 
       <div className="container about-hero-content page-enter">
         <span className="mono breadcrumb">
-          HOME <b>/</b> ABOUT AFLEX
+          {copy[resolved].nav[0]} <b>/</b> {text.crumb}
         </span>
-        <h1>
-          About
-          <br />
-          <em>AFLEX.</em>
-        </h1>
-        <p>A premier institution for public leadership, policy research, and Africa&apos;s renaissance.</p>
+        <h1>{text.title}</h1>
+        <p>{t(resolved, "about.heroLead")}</p>
 
         <div className="about-hero-actions button-row">
-          <a className="button button-primary about-hero-cta" href="#story">
-            <span>Our story</span>
+          <a className="button button-primary about-hero-cta" href="#message">
+            <span>{t(resolved, "about.ceoMessage")}</span>
             <span aria-hidden="true">↓</span>
           </a>
-          <a className="button button-outline light" href="#leadership">
-            <span>Meet leadership</span>
+          <a className="button button-outline light" href="#story">
+            <span>{t(resolved, "about.ourStoryCta")}</span>
             <span aria-hidden="true">→</span>
           </a>
         </div>

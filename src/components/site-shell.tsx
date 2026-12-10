@@ -11,9 +11,12 @@ import {
   getActiveLocale,
   getLocale,
   localeNames,
+  localeShortLabel,
   localeSwitchHref,
   type Locale,
 } from "@/lib/i18n";
+import { t } from "@/lib/i18n-messages";
+import { useSiteLocale } from "@/hooks/use-site-locale";
 import { search as searchSite } from "@/lib/search";
 import { newsArticles } from "@/lib/news-data";
 import { BrandLogo } from "@/components/brand-logo";
@@ -101,27 +104,27 @@ function NavColHeader({ children }: { children: React.ReactNode }) {
   return <span className="nav-col-header">{children}</span>;
 }
 
-function DropdownAbout({ route }: { route: (p: string) => string }) {
+function DropdownAbout({ route, locale }: { route: (p: string) => string; locale: Locale }) {
   return (
     <div className="mega-cols mega-cols-4">
       {/* Col 1-2: nav links */}
       <div className="nav-dropdown-col mega-col-span-2">
-        <NavColHeader>NAVIGATE THE ACADEMY</NavColHeader>
+        <NavColHeader>{t(locale, "mega.navigate")}</NavColHeader>
         <div className="mega-link-grid">
           {(
             [
-              ["Our Story",           "/about#story"],
-              ["Story & CEO History", "/about#history"],
-              ["Vision & Mission",    "/about#vision"],
-              ["Our Values",          "/about#values"],
-              ["The Three Pillars",   "/about#pillars"],
-              ["Governance & Board",  "/about#governance"],
-              ["Leadership Team",     "/about#leadership"],
-              ["Full Hierarchy",      "/about/leadership"],
-              ["Campus & Facilities", "/about#campus"],
+              [t(locale, "mega.story"), "/about#story"],
+              [t(locale, "mega.history"), "/about#history"],
+              [t(locale, "mega.visionMission"), "/about#vision"],
+              [t(locale, "mega.values"), "/about#values"],
+              [t(locale, "mega.pillars"), "/about#pillars"],
+              [t(locale, "mega.governance"), "/about#governance"],
+              [t(locale, "mega.leadership"), "/about#leadership"],
+              [t(locale, "mega.hierarchy"), "/about/leadership"],
+              [t(locale, "mega.campusFacilities"), "/about#campus"],
             ] as [string, string][]
           ).map(([label, href]) => (
-            <Link key={label} href={route(href)} className="nav-dropdown-link">
+            <Link key={href} href={route(href)} className="nav-dropdown-link">
               <span className="nav-link-arrow" aria-hidden="true">›</span>
               {label}
             </Link>
@@ -132,27 +135,27 @@ function DropdownAbout({ route }: { route: (p: string) => string }) {
       <div className="mega-divider" aria-hidden="true" />
       {/* Col 4: info card */}
       <div className="nav-dropdown-col">
-        <NavColHeader>THE ACADEMY</NavColHeader>
+        <NavColHeader>{t(locale, "mega.academy")}</NavColHeader>
         <div className="nav-info-card">
-          <span className="nav-info-card-eyebrow mono">FOUNDED · 2021</span>
-          <p className="nav-info-card-title">Established by the Council of Ministers</p>
+          <span className="nav-info-card-eyebrow mono">{t(locale, "mega.founded")}</span>
+          <p className="nav-info-card-title">{t(locale, "mega.established")}</p>
           <p className="nav-info-card-copy">
-            Sululta, Oromia · Federal Democratic Republic of Ethiopia
+            {t(locale, "shell.addressLine")}
           </p>
           <Link href={route("/about")} className="nav-info-card-link">
-            View official mandate <span>↗</span>
+            {t(locale, "mega.mandate")} <span>↗</span>
           </Link>
         </div>
         <div className="nav-info-card" style={{ marginTop: 16 }}>
-          <span className="nav-info-card-eyebrow mono">QUICK LINKS</span>
+          <span className="nav-info-card-eyebrow mono">{t(locale, "mega.quickLinks")}</span>
           <Link href={route("/catalog")} className="nav-dropdown-link" style={{ marginTop: 8 }}>
-            <span className="nav-link-arrow" aria-hidden="true">›</span>Training Catalog
+            <span className="nav-link-arrow" aria-hidden="true">›</span>{t(locale, "mega.catalog")}
           </Link>
           <Link href={route("/campus-locator")} className="nav-dropdown-link">
-            <span className="nav-link-arrow" aria-hidden="true">›</span>Campus Locator
+            <span className="nav-link-arrow" aria-hidden="true">›</span>{t(locale, "mega.campusLocator")}
           </Link>
           <Link href={route("/vacancy")} className="nav-dropdown-link">
-            <span className="nav-link-arrow" aria-hidden="true">›</span>Careers &amp; Vacancies
+            <span className="nav-link-arrow" aria-hidden="true">›</span>{t(locale, "mega.careers")}
           </Link>
         </div>
       </div>
@@ -160,20 +163,20 @@ function DropdownAbout({ route }: { route: (p: string) => string }) {
   );
 }
 
-function DropdownPrograms({ route }: { route: (p: string) => string }) {
+function DropdownPrograms({ route, locale }: { route: (p: string) => string; locale: Locale }) {
   return (
     <div className="mega-cols mega-cols-4">
       {/* Col 1: training programs */}
       <div className="nav-dropdown-col">
-        <NavColHeader>LEADERSHIP TRAINING</NavColHeader>
+        <NavColHeader>{t(locale, "mega.leadershipTraining")}</NavColHeader>
         {(
           [
-            { code: "01", label: "Leadership Development Training", sub: "12 · 24 · 36 WEEKS",  href: "/programs#ldt"  },
-            { code: "02", label: "Project WILD",                    sub: "WOMEN IN LEADERSHIP", href: "/programs#wild" },
-            { code: "03", label: "PSLE",                            sub: "EXECUTIVE PROGRAM",   href: "/programs#psle" },
+            { code: "01", label: t(locale, "mega.ldt"), sub: "12 · 24 · 36 WEEKS",  href: "/programs#ldt"  },
+            { code: "02", label: t(locale, "mega.wild"), sub: "WOMEN IN LEADERSHIP", href: "/programs#wild" },
+            { code: "03", label: t(locale, "mega.psle"), sub: "EXECUTIVE PROGRAM",   href: "/programs#psle" },
           ]
         ).map(({ code, label, sub, href }) => (
-          <Link key={label} href={route(href)} className="nav-dropdown-link">
+          <Link key={href} href={route(href)} className="nav-dropdown-link">
             <span className="nav-link-code">{code}</span>
             <span>
               {label}
@@ -182,44 +185,44 @@ function DropdownPrograms({ route }: { route: (p: string) => string }) {
           </Link>
         ))}
         <Link href={route("/catalog")} className="nav-dropdown-textlink">
-          View full Training Catalog <span>↗</span>
+          {t(locale, "mega.viewCatalog")} <span>↗</span>
         </Link>
       </div>
       {/* Col 2: research */}
       <div className="nav-dropdown-col">
-        <NavColHeader>RESEARCH AREAS</NavColHeader>
+        <NavColHeader>{t(locale, "mega.research")}</NavColHeader>
         {(
           [
-            ["Pan-Africanism & Continental Integration", "/programs#pan-africanism"],
-            ["Public Sector Governance",                 "/programs#governance-research"],
-            ["Climate & Sustainable Development",        "/programs#climate"],
-            ["Trade, Investment & Economic Policy",      "/programs#trade"],
-            ["Women in Public Leadership",               "/programs#women"],
-            ["Digital Transformation of Government",     "/programs#digital"],
+            [t(locale, "mega.panAfrican"), "/programs#pan-africanism"],
+            [t(locale, "mega.governanceResearch"), "/programs#governance-research"],
+            [t(locale, "mega.climate"), "/programs#climate"],
+            [t(locale, "mega.trade"), "/programs#trade"],
+            [t(locale, "mega.women"), "/programs#women"],
+            [t(locale, "mega.digital"), "/programs#digital"],
           ] as [string, string][]
         ).map(([label, href]) => (
-          <Link key={label} href={route(href)} className="nav-dropdown-link nav-dropdown-link--sm">
+          <Link key={href} href={route(href)} className="nav-dropdown-link nav-dropdown-link--sm">
             <span className="nav-link-arrow" aria-hidden="true">›</span>
             {label}
           </Link>
         ))}
         <Link href={route("/programs#research")} className="nav-dropdown-textlink">
-          All research themes <span>↗</span>
+          {t(locale, "mega.allResearch")} <span>↗</span>
         </Link>
       </div>
       {/* Col 3: pedagogy / quick facts */}
       <div className="nav-dropdown-col">
-        <NavColHeader>HOW WE TEACH</NavColHeader>
+        <NavColHeader>{t(locale, "mega.howWeTeach")}</NavColHeader>
         {(
           [
-            ["Classroom & Residential",   "/programs#pedagogy"],
-            ["eLearning & Digital",       "/online-learning"],
-            ["Immersive Simulations",     "/programs#immersive"],
-            ["Pan-African Policy Forum",  "/programs#pan-africanism"],
-            ["Executive Coaching",        "/programs#coaching"],
+            [t(locale, "mega.classroom"), "/programs#pedagogy"],
+            [t(locale, "mega.elearning"), "/online-learning"],
+            [t(locale, "mega.immersive"), "/programs#immersive"],
+            [t(locale, "mega.forum"), "/programs#pan-africanism"],
+            [t(locale, "mega.coaching"), "/programs#coaching"],
           ] as [string, string][]
         ).map(([label, href]) => (
-          <Link key={label} href={route(href)} className="nav-dropdown-link nav-dropdown-link--sm">
+          <Link key={href} href={route(href)} className="nav-dropdown-link nav-dropdown-link--sm">
             <span className="nav-link-arrow" aria-hidden="true">›</span>
             {label}
           </Link>
@@ -229,14 +232,14 @@ function DropdownPrograms({ route }: { route: (p: string) => string }) {
       <div className="nav-dropdown-col">
         <div className="nav-cta-card">
           <span className="nav-col-header" style={{ color: "rgba(255,255,255,.5)", marginBottom: 10 }}>
-            NEXT INTAKE
+            {t(locale, "mega.nextIntake")}
           </span>
-          <p className="nav-cta-card-title">Applications open for 2026 cohorts</p>
+          <p className="nav-cta-card-title">{t(locale, "mega.applications")}</p>
           <Link href={route("/programs")} className="button button-outline light nav-cta-btn">
-            Apply / Enroll <span>↗</span>
+            {t(locale, "mega.apply")} <span>↗</span>
           </Link>
           <Link href={route("/contact") + "?subject=admissions"} className="nav-cta-card-sub">
-            Questions? Contact admissions →
+            {t(locale, "mega.questions")}
           </Link>
         </div>
       </div>
@@ -244,24 +247,24 @@ function DropdownPrograms({ route }: { route: (p: string) => string }) {
   );
 }
 
-function DropdownNews({ route }: { route: (p: string) => string }) {
+function DropdownNews({ route, locale }: { route: (p: string) => string; locale: Locale }) {
   const featured = newsArticles.find((a) => a.featured) ?? newsArticles[0];
   return (
     <div className="mega-cols mega-cols-4">
       {/* Col 1: browse */}
       <div className="nav-dropdown-col">
-        <NavColHeader>BROWSE</NavColHeader>
+        <NavColHeader>{t(locale, "mega.browse")}</NavColHeader>
         {(
           [
-            ["All News & Events", "/news"],
-            ["Academy News",      "/news?category=ACADEMY"],
-            ["Campus Updates",    "/news?category=CAMPUS"],
-            ["Research Insights", "/news?category=INSIGHT"],
-            ["Press Releases",    "/news?category=PRESS"],
-            ["Upcoming Events",   "/news?tab=events"],
+            [t(locale, "mega.allNews"), "/news"],
+            [t(locale, "mega.academyNews"), "/news?category=ACADEMY"],
+            [t(locale, "mega.campusUpdates"), "/news?category=CAMPUS"],
+            [t(locale, "mega.insights"), "/news?category=INSIGHT"],
+            [t(locale, "mega.press"), "/news?category=PRESS"],
+            [t(locale, "mega.upcoming"), "/news?tab=events"],
           ] as [string, string][]
         ).map(([label, href]) => (
-          <Link key={label} href={route(href)} className="nav-dropdown-link">
+          <Link key={href} href={route(href)} className="nav-dropdown-link">
             <span className="nav-link-arrow" aria-hidden="true">›</span>
             {label}
           </Link>
@@ -269,7 +272,7 @@ function DropdownNews({ route }: { route: (p: string) => string }) {
       </div>
       {/* Col 2: featured story */}
       <div className="nav-dropdown-col mega-col-span-2">
-        <NavColHeader>LATEST STORY</NavColHeader>
+        <NavColHeader>{t(locale, "mega.latestStory")}</NavColHeader>
         <div className="nav-featured-story nav-featured-story--wide">
           <span className="nav-featured-story-cat mono">{featured.category}</span>
           <p className="nav-featured-story-title nav-featured-story-title--lg">{featured.title}</p>
@@ -278,26 +281,26 @@ function DropdownNews({ route }: { route: (p: string) => string }) {
             {featured.date} · {featured.readTime}
           </span>
           <Link href={route(`/news/${featured.slug}`)} className="nav-dropdown-textlink" style={{ marginTop: 14 }}>
-            Read full article <span>↗</span>
+            {t(locale, "mega.readArticle")} <span>↗</span>
           </Link>
         </div>
       </div>
       {/* Col 4: resources */}
       <div className="nav-dropdown-col">
-        <NavColHeader>MEDIA & RESOURCES</NavColHeader>
+        <NavColHeader>{t(locale, "mega.mediaResources")}</NavColHeader>
         {(
           [
-            ["Photo Gallery",       "/media?tab=photos"],
-            ["Video Library",       "/media?tab=videos"],
-            ["TikTok Feed",         "/media?tab=tiktok"],
-            ["Facebook Feed",       "/media?tab=facebook"],
-            ["YouTube Channel",     "/media?tab=youtube"],
-            ["Press Kit & Logos",   "/media#archive"],
-            ["Annual Reports",      "/library?category=reports"],
-            ["Research Publications", "/library?category=research"],
+            [t(locale, "mega.photos"), "/media?tab=photos"],
+            [t(locale, "mega.videos"), "/media?tab=videos"],
+            [t(locale, "mega.tiktok"), "/media?tab=tiktok"],
+            [t(locale, "mega.facebook"), "/media?tab=facebook"],
+            [t(locale, "mega.youtube"), "/media?tab=youtube"],
+            [t(locale, "mega.pressKit"), "/media#archive"],
+            [t(locale, "mega.reports"), "/library?category=reports"],
+            [t(locale, "mega.publications"), "/library?category=research"],
           ] as [string, string][]
         ).map(([label, href]) => (
-          <Link key={label} href={route(href)} className="nav-dropdown-link nav-dropdown-link--sm">
+          <Link key={href} href={route(href)} className="nav-dropdown-link nav-dropdown-link--sm">
             <span className="nav-link-arrow" aria-hidden="true">›</span>
             {label}
           </Link>
@@ -307,24 +310,24 @@ function DropdownNews({ route }: { route: (p: string) => string }) {
   );
 }
 
-function DropdownContact({ route }: { route: (p: string) => string }) {
+function DropdownContact({ route, locale }: { route: (p: string) => string; locale: Locale }) {
   return (
     <div className="mega-cols mega-cols-4">
       {/* Col 1: inquiry types */}
       <div className="nav-dropdown-col">
-        <NavColHeader>GET IN TOUCH</NavColHeader>
+        <NavColHeader>{t(locale, "mega.getInTouch")}</NavColHeader>
         {(
           [
-            ["General Inquiries",            route("/contact")],
-            ["Partnerships & MoUs",          route("/contact") + "?subject=partnerships"],
-            ["Admissions & Enrolment",       route("/contact") + "?subject=admissions"],
-            ["Media & Press",                route("/contact") + "?subject=press"],
-            ["Campus Visit Requests",        route("/contact") + "?subject=campus-visit"],
-            ["Procurement & Tenders",        route("/procurement")],
-            ["Submit a Vacancy Application", route("/vacancy")],
+            [t(locale, "mega.general"), route("/contact")],
+            [t(locale, "mega.partnerships"), route("/contact") + "?subject=partnerships"],
+            [t(locale, "mega.admissions"), route("/contact") + "?subject=admissions"],
+            [t(locale, "mega.mediaPress"), route("/contact") + "?subject=press"],
+            [t(locale, "mega.visit"), route("/contact") + "?subject=campus-visit"],
+            [t(locale, "mega.procurement"), route("/procurement")],
+            [t(locale, "mega.vacancyApply"), route("/vacancy")],
           ] as [string, string][]
         ).map(([label, href]) => (
-          <Link key={label} href={href} className="nav-dropdown-link">
+          <Link key={href} href={href} className="nav-dropdown-link">
             <span className="nav-link-arrow" aria-hidden="true">›</span>
             {label}
           </Link>
@@ -332,37 +335,37 @@ function DropdownContact({ route }: { route: (p: string) => string }) {
       </div>
       {/* Col 2: address / hours */}
       <div className="nav-dropdown-col">
-        <NavColHeader>FIND US</NavColHeader>
+        <NavColHeader>{t(locale, "mega.findUs")}</NavColHeader>
         <div className="nav-info-card">
-          <span className="nav-info-card-eyebrow mono">MAIN CAMPUS</span>
+          <span className="nav-info-card-eyebrow mono">{t(locale, "mega.mainCampus")}</span>
           <p className="nav-info-card-copy" style={{ marginBottom: 10 }}>
             P.O. Box 1000<br />
             Sululta, Oromia<br />
             Federal Democratic Republic of Ethiopia
           </p>
-          <span className="nav-info-card-eyebrow mono">OFFICE HOURS</span>
+          <span className="nav-info-card-eyebrow mono">{t(locale, "mega.officeHours")}</span>
           <p className="nav-info-card-copy" style={{ marginBottom: 10 }}>
-            Mon – Fri: 08:30 – 17:30<br />
-            Sat: 09:00 – 13:00 (admin only)
+            {t(locale, "mega.hoursWeek")}<br />
+            {t(locale, "mega.hoursSat")}
           </p>
           <Link href={route("/campus-locator")} className="nav-info-card-link">
-            View campus map <span>↗</span>
+            {t(locale, "mega.viewMap")} <span>↗</span>
           </Link>
         </div>
       </div>
       {/* Col 3: contact details */}
       <div className="nav-dropdown-col">
-        <NavColHeader>CONTACT DETAILS</NavColHeader>
+        <NavColHeader>{t(locale, "mega.contactDetails")}</NavColHeader>
         <div className="nav-contact-detail-list">
           {(
             [
-              ["General",    "info@aflex.gov.et"],
-              ["Admissions", "admissions@aflex.gov.et"],
-              ["Media",      "communications@aflex.gov.et"],
-              ["Procurement","procurement@aflex.gov.et"],
+              [t(locale, "mega.contactGeneral"), "info@aflex.gov.et"],
+              [t(locale, "mega.contactAdmissions"), "admissions@aflex.gov.et"],
+              [t(locale, "mega.contactMedia"), "communications@aflex.gov.et"],
+              [t(locale, "mega.contactProcurement"), "procurement@aflex.gov.et"],
             ] as [string, string][]
           ).map(([type, email]) => (
-            <div key={type} className="nav-contact-detail-row">
+            <div key={email} className="nav-contact-detail-row">
               <span className="nav-contact-detail-type mono">{type}</span>
               <a href={`mailto:${email}`} className="nav-contact-detail-email">{email}</a>
             </div>
@@ -371,17 +374,18 @@ function DropdownContact({ route }: { route: (p: string) => string }) {
       </div>
       {/* Col 4: quick action CTA */}
       <div className="nav-dropdown-col">
-        <NavColHeader>QUICK ACTIONS</NavColHeader>
+        <NavColHeader>{t(locale, "mega.quickActions")}</NavColHeader>
         <div className="nav-cta-card">
-          <p className="nav-cta-card-title">Ready to get in touch?</p>
+          <p className="nav-cta-card-title">{t(locale, "mega.readyTouch")}</p>
           <Link href={route("/contact")} className="button button-outline light nav-cta-btn">
-            Open inquiry form <span>↗</span>
+            {t(locale, "mega.openForm")} <span>↗</span>
           </Link>
+
           <Link href={route("/contact") + "?subject=admissions"} className="nav-cta-card-sub">
-            Apply to a program →
+            {t(locale, "mega.apply")} →
           </Link>
           <Link href={route("/procurement")} className="nav-cta-card-sub" style={{ marginTop: 6 }}>
-            View open tenders →
+            {t(locale, "mega.procurement")} →
           </Link>
         </div>
       </div>
@@ -564,45 +568,45 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
   };
 
   const dropdownMap: Record<string, ReactNode> = {
-    about:    <DropdownAbout    route={route} />,
-    programs: <DropdownPrograms route={route} />,
-    news:     <DropdownNews     route={route} />,
-    contact:  <DropdownContact  route={route} />,
+    about:    <DropdownAbout    route={route} locale={currentLocale} />,
+    programs: <DropdownPrograms route={route} locale={currentLocale} />,
+    news:     <DropdownNews     route={route} locale={currentLocale} />,
+    contact:  <DropdownContact  route={route} locale={currentLocale} />,
   };
 
   const mobileSubItems: Record<string, [string, string][]> = {
     about: [
-      ["Our Story",           route("/about#story")],
-      ["Story & CEO History", route("/about#history")],
-      ["Vision & Mission",    route("/about#vision")],
-      ["Our Values",          route("/about#values")],
-      ["The Three Pillars",   route("/about#pillars")],
-      ["Governance & Board",  route("/about#governance")],
-      ["Leadership Team",     route("/about#leadership")],
-      ["Full Hierarchy",      route("/about/leadership")],
-      ["Campus & Facilities", route("/about#campus")],
+      [t(currentLocale, "mega.story"), route("/about#story")],
+      [t(currentLocale, "mega.history"), route("/about#history")],
+      [t(currentLocale, "mega.visionMission"), route("/about#vision")],
+      [t(currentLocale, "mega.values"), route("/about#values")],
+      [t(currentLocale, "mega.pillars"), route("/about#pillars")],
+      [t(currentLocale, "mega.governance"), route("/about#governance")],
+      [t(currentLocale, "mega.leadership"), route("/about#leadership")],
+      [t(currentLocale, "mega.hierarchy"), route("/about/leadership")],
+      [t(currentLocale, "mega.campusFacilities"), route("/about#campus")],
     ],
     programs: [
-      ["Leadership Development Training", route("/programs#ldt")],
-      ["Project WILD",                    route("/programs#wild")],
-      ["PSLE",                            route("/programs#psle")],
-      ["Training Catalog",                route("/catalog")],
-      ["Research & Policy",               route("/programs#research")],
+      [t(currentLocale, "mega.ldt"), route("/programs#ldt")],
+      [t(currentLocale, "mega.wild"), route("/programs#wild")],
+      [t(currentLocale, "mega.psle"), route("/programs#psle")],
+      [t(currentLocale, "mega.catalog"), route("/catalog")],
+      [t(currentLocale, "mega.allResearch"), route("/programs#research")],
     ],
     news: [
-      ["All News & Events",  route("/news")],
-      ["Academy News",       route("/news?category=ACADEMY")],
-      ["Campus Updates",     route("/news?category=CAMPUS")],
-      ["Research Insights",  route("/news?category=INSIGHT")],
-      ["Upcoming Events",    route("/news?tab=events")],
+      [t(currentLocale, "mega.allNews"), route("/news")],
+      [t(currentLocale, "mega.academyNews"), route("/news?category=ACADEMY")],
+      [t(currentLocale, "mega.campusUpdates"), route("/news?category=CAMPUS")],
+      [t(currentLocale, "mega.insights"), route("/news?category=INSIGHT")],
+      [t(currentLocale, "mega.upcoming"), route("/news?tab=events")],
     ],
     contact: [
-      ["General Inquiries",      route("/contact")],
-      ["Partnerships & MoUs",    route("/contact") + "?subject=partnerships"],
-      ["Admissions & Enrolment", route("/contact") + "?subject=admissions"],
-      ["Media & Press",          route("/contact") + "?subject=press"],
-      ["Procurement & Tenders",  route("/procurement")],
-      ["Careers & Vacancies",    route("/vacancy")],
+      [t(currentLocale, "mega.general"), route("/contact")],
+      [t(currentLocale, "mega.partnerships"), `${route("/contact")}?subject=partnerships`],
+      [t(currentLocale, "mega.admissions"), `${route("/contact")}?subject=admissions`],
+      [t(currentLocale, "mega.mediaPress"), `${route("/contact")}?subject=press`],
+      [t(currentLocale, "mega.procurement"), route("/procurement")],
+      [t(currentLocale, "mega.careers"), route("/vacancy")],
     ],
   };
 
@@ -694,12 +698,12 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
 
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">{t(currentLocale, "shell.skipToContent")}</a>
 
       {/* ── Utility bar ──────────────────────────────────────────── */}
       <div className="utility-bar">
         <div className="container utility-inner">
-          <span>FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA</span>
+          <span>{t(currentLocale, "shell.federalBanner")}</span>
           <div className="utility-links">
             {utility.map((item, index) => {
               const getHref = () => {
@@ -737,18 +741,18 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
                     >
                       {utilityDropKey === "faq" && (
                         [
-                          ["Admissions FAQs",          route("/faq#admissions")],
-                          ["Programs FAQs",            route("/faq#programs")],
-                          ["Campus & Facilities FAQs", route("/faq#campus")],
+                          [t(currentLocale, "shell.admissionsFaqs"), route("/faq#admissions")],
+                          [t(currentLocale, "shell.programsFaqs"), route("/faq#programs")],
+                          [t(currentLocale, "shell.campusFaqs"), route("/faq#campus")],
                         ] as [string, string][]
                       ).map(([l, h]) => (
                         <Link key={h} href={h} className="utility-mini-link">{l}</Link>
                       ))}
                       {utilityDropKey === "campus" && (
                         [
-                          ["Interactive Site Plan",  route("/campus-locator#plan")],
-                          ["Building Directory",     route("/campus-locator#directory")],
-                          ["Download Campus Map",    route("/campus-locator#downloads")],
+                          [t(currentLocale, "shell.sitePlan"), route("/campus-locator#plan")],
+                          [t(currentLocale, "shell.buildingDirectory"), route("/campus-locator#directory")],
+                          [t(currentLocale, "shell.downloadMap"), route("/campus-locator#downloads")],
                         ] as [string, string][]
                       ).map(([l, h]) => (
                         <Link key={h} href={h} className="utility-mini-link">{l}</Link>
@@ -775,7 +779,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
                   {isVacancies && openVacancyCount > 0 ? (
                     <span className="utility-job-badge" aria-label={`${openVacancyCount} new jobs posted`}>
                       {openVacancyCount}
-                      <span className="utility-job-badge-label">new</span>
+                      <span className="utility-job-badge-label">{t(currentLocale, "new")}</span>
                     </span>
                   ) : null}
                 </a>
@@ -789,7 +793,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
       <button
         type="button"
         className={`nav-backdrop${menuOpen ? " is-open" : ""}`}
-        aria-label="Close menu"
+        aria-label={t(currentLocale, "shell.closeMenu")}
         tabIndex={menuOpen ? 0 : -1}
         onClick={closeMobileMenu}
       />
@@ -858,7 +862,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
                   {key === "vacancy" && openVacancyCount > 0 ? (
                     <span className="utility-job-badge" aria-label={`${openVacancyCount} new jobs posted`}>
                       {openVacancyCount}
-                      <span className="utility-job-badge-label">new</span>
+                      <span className="utility-job-badge-label">{t(currentLocale, "new")}</span>
                     </span>
                   ) : (
                     <span aria-hidden="true">↗</span>
@@ -876,7 +880,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
                   className={currentLocale === code ? "language active" : "language"}
                   lang={code}
                 >
-                  {code === "am" ? "አማ" : code.toUpperCase()}
+                  {localeShortLabel(code)}
                 </Link>
               ))}
             </div>
@@ -885,7 +889,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
           <div className="nav-actions">
             <details className="language-picker desktop-language">
               <summary className="language active">
-                {currentLocale === "am" ? "አማ" : currentLocale.toUpperCase()}
+                {localeShortLabel(currentLocale)}
               </summary>
               <div>
                 {activeLocales.map((code) => (
@@ -903,7 +907,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
             <button
               className="icon-button"
               type="button"
-              aria-label="Search"
+              aria-label={t(currentLocale, "search")}
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -959,7 +963,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
           className="search-overlay"
           role="dialog"
           aria-modal="true"
-          aria-label="Search AFLEX"
+          aria-label={t(currentLocale, "search")}
           onClick={() => {
             setSearchOpen(false);
             setSearchQuery("");
@@ -987,19 +991,19 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
               }
             }}
           >
-            <span className="eyebrow">SEARCH THE ACADEMY</span>
+            <span className="eyebrow">{t(currentLocale, "search")}</span>
             <input
               autoFocus
               type="search"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="What are you looking for?"
+              placeholder={t(currentLocale, "searchPlaceholder")}
               aria-controls="search-results"
             />
             <p>
               {searchQuery
-                ? `${searchResults.length} result${searchResults.length === 1 ? "" : "s"} · fuzzy & related matches included`
-                : "Search programs, news, pages, careers, campus, and more."}
+                ? t(currentLocale, "shell.searchResults").replace("{n}", String(searchResults.length))
+                : t(currentLocale, "searchPlaceholder")}
             </p>
             {searchQuery && (
               <div className="search-results" id="search-results" aria-live="polite">
@@ -1022,7 +1026,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
                   ))
                 ) : (
                   <p className="search-empty">
-                    No matching AFLEX pages. Try &quot;jobs&quot;, &quot;women&quot;, &quot;campuss&quot;, or &quot;ldshp&quot;.
+                    {t(currentLocale, "searchNoResults")}
                   </p>
                 )}
               </div>
@@ -1038,48 +1042,53 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
 }
 
 export function SiteFooter() {
+  const locale = useSiteLocale();
+  const nav = copy[locale].nav;
+  const href = (path: string) => localeSwitchHref(locale, path);
   return (
     <>
-      <footer className="site-footer" id="contact">
+      <footer className="site-footer" id="contact" lang={locale}>
         <div className="container footer-grid">
           <div className="footer-intro">
             <div className="wordmark brand-wordmark">
               <BrandLogo variant="full" />
             </div>
-            <p>A premier institution for leadership excellence, research, and Africa&apos;s renaissance.</p>
+            <p>
+              {t(locale, "footer.blurb")}
+            </p>
             <p className="mono">
               SULULTA, OROMIA
               <br />
-              FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA
+              {t(locale, "shell.federalBanner")}
             </p>
           </div>
           <div>
-            <span className="footer-label">EXPLORE</span>
-            <Link href="/">Home</Link>
-            <Link href="/about">About AFLEX</Link>
-            <Link href="/programs">Programs</Link>
-            <Link href="/news">News &amp; Events</Link>
-            <Link href="/media">Media</Link>
+            <span className="footer-label">{t(locale, "footer.explore")}</span>
+            <Link href={href("/")}>{nav[0]}</Link>
+            <Link href={href("/about")}>{nav[1]}</Link>
+            <Link href={href("/programs")}>{nav[2]}</Link>
+            <Link href={href("/news")}>{nav[3]}</Link>
+            <Link href={href("/media")}>{nav[4]}</Link>
           </div>
           <div>
-            <span className="footer-label">SERVICES &amp; PORTALS</span>
-            <Link href="/online-learning">Online Learning (LMS)</Link>
-            <Link href="/library">Library &amp; Repository</Link>
-            <Link href="/vacancy">Careers &amp; Vacancies</Link>
-            <Link href="/catalog">Training Catalog</Link>
-            <Link href="/procurement">Procurement</Link>
-            <Link href="/campus-locator">Campus Locator</Link>
-            <Link href="/faq">FAQ &amp; Help Center</Link>
+            <span className="footer-label">{t(locale, "footer.services")}</span>
+            <Link href={href("/online-learning")}>{t(locale, "footer.online")}</Link>
+            <Link href={href("/library")}>{t(locale, "footer.library")}</Link>
+            <Link href={href("/vacancy")}>{t(locale, "footer.careers")}</Link>
+            <Link href={href("/catalog")}>{t(locale, "footer.catalog")}</Link>
+            <Link href={href("/procurement")}>{t(locale, "footer.procurement")}</Link>
+            <Link href={href("/campus-locator")}>{t(locale, "footer.campus")}</Link>
+            <Link href={href("/faq")}>{t(locale, "footer.faq")}</Link>
           </div>
           <div className="footer-contact">
-            <span className="footer-label">STAY INFORMED</span>
-            <h3>Ideas for a stronger Africa.</h3>
+            <span className="footer-label">{t(locale, "footer.stay")}</span>
+            <h3>{t(locale, "footer.ideas")}</h3>
             <div className="subscribe">
-              <input aria-label="Email address" placeholder="Your email address" type="email" />
-              <button type="button" aria-label="Subscribe">↗</button>
+              <input aria-label={t(locale, "footer.email")} placeholder={t(locale, "footer.email")} type="email" />
+              <button type="button" aria-label={t(locale, "footer.connect")}>↗</button>
             </div>
             <div className="socials-wrapper">
-              <span className="socials-title">CONNECT WITH AFLEX</span>
+              <span className="socials-title">{t(locale, "footer.connect")}</span>
               <div className="socials">
                 {socialChannels.map((channel) => (
                   <a
@@ -1099,13 +1108,26 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="footer-wordmark-banner" aria-hidden="true">
-          <span className="footer-wordmark-text">AFLEX</span>
+          <div className="footer-wordmark-lockup">
+            <div className="footer-wordmark-letters">
+              <span className="footer-wordmark-letter">A</span>
+              <span className="footer-wordmark-letter">F</span>
+              <span className="footer-wordmark-letter is-accent">L</span>
+              <span className="footer-wordmark-letter">E</span>
+              <span className="footer-wordmark-letter">X</span>
+            </div>
+            <div className="footer-wordmark-meanings">
+              <span>{t(locale, "footer.excellence")}</span>
+              <span>{t(locale, "footer.training")}</span>
+              <span>{t(locale, "footer.leadership")}</span>
+            </div>
+          </div>
         </div>
         <div className="container footer-bottom">
-          <span>© 2026 AFLEX Academy · All Rights Reserved</span>
+          <span>{t(locale, "footer.rights")}</span>
           <span>
-            <a href="#privacy">Privacy Policy</a>
-            <a href="#accessibility">Accessibility Statement</a>
+            <a href="#privacy">{t(locale, "footer.privacy")}</a>
+            <a href="#accessibility">{t(locale, "footer.accessibility")}</a>
           </span>
           <span className="mono">AFLEX / 01</span>
         </div>

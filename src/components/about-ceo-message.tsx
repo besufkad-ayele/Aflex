@@ -7,15 +7,15 @@ export function AboutCeoMessage() {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <section className="message-section section about-ceo-section" aria-labelledby="ceo-message-heading">
+    <section className="message-section section black-section about-ceo-section" id="message" aria-labelledby="ceo-message-heading">
       <div className="container message-grid about-ceo-grid">
         <div className="chief-portrait about-ceo-portrait">
           <Image
             src="/Mohammedrafie.jpg"
             alt="Mohammedrafie Abaraya, Chief Executive Officer"
             fill
-            sizes="(max-width: 768px) 100vw, 420px"
-            style={{ objectFit: "cover", objectPosition: "center top" }}
+            sizes="(max-width: 768px) 100vw, 380px"
+            className="about-ceo-portrait-img"
             priority
           />
           <span className="chief-portrait-badge">CHIEF EXECUTIVE OFFICER</span>
