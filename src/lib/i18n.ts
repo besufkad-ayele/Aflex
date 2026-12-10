@@ -1,6 +1,22 @@
 export const locales = ["en", "am", "om", "so", "ti", "sw", "ha", "yo"] as const;
 export type Locale = (typeof locales)[number];
 
+/** Locales offered in the public language picker this launch phase. */
+export const activeLocales = ["en", "am"] as const;
+export type ActiveLocale = (typeof activeLocales)[number];
+
+/**
+ * Path roots that have a real `/[locale]/…` implementation.
+ * Everything else keeps the unprefixed URL and only swaps shell/copy via cookie.
+ */
+export const localizedContentRoots = new Set([
+  "",
+  "about",
+  "programs",
+  "news",
+  "campus-locator",
+]);
+
 export const localeNames: Record<Locale, string> = {
   en: "English",
   am: "አማርኛ",
@@ -11,6 +27,29 @@ export const localeNames: Record<Locale, string> = {
   ha: "Hausa",
   yo: "Yorùbá"
 };
+
+export function isActiveLocale(value?: string): value is ActiveLocale {
+  return activeLocales.includes(value as ActiveLocale);
+}
+
+/** First path segment after optional locale, e.g. `/am/about` → `about`, `/` → ``. */
+export function contentRootFromPath(pathname: string): string {
+  const cleaned = pathname.replace(/^\/(en|am|om|so|ti|sw|ha|yo)(?=\/|$)/, "") || "/";
+  if (cleaned === "/") return "";
+  return cleaned.replace(/^\//, "").split("/")[0] ?? "";
+}
+
+/** Build the safe href when switching language without hitting stub/broken routes. */
+export function localeSwitchHref(nextLocale: Locale, pathname: string): string {
+  const localPath = pathname.replace(/^\/(en|am|om|so|ti|sw|ha|yo)(?=\/|$)/, "") || "/";
+  const root = contentRootFromPath(pathname);
+  const canLocalize = localizedContentRoots.has(root) && isActiveLocale(nextLocale);
+
+  if (nextLocale === "en" || !canLocalize) {
+    return localPath === "" ? "/" : localPath.startsWith("/") ? localPath : `/${localPath}`;
+  }
+  return localPath === "/" ? `/${nextLocale}` : `/${nextLocale}${localPath}`;
+}
 
 export interface LocaleCopy {
   nav: string[];
@@ -673,4 +712,10 @@ export const copy: Record<Locale, LocaleCopy> = {
 
 export function getLocale(value?: string): Locale {
   return locales.includes(value as Locale) ? (value as Locale) : "en";
+}
+
+/** Prefer an active launch locale; map inactive codes to English for UI. */
+export function getActiveLocale(value?: string): ActiveLocale {
+  const locale = getLocale(value);
+  return isActiveLocale(locale) ? locale : "en";
 }

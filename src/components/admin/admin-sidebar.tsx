@@ -14,12 +14,7 @@ import {
   ShieldAlert, 
   ExternalLink, 
   ChevronDown, 
-  Calendar, 
-  BookOpen, 
-  MapPin, 
-  Bot, 
-  Radio,
-  Users, 
+  Calendar,
   Sparkles,
   X
 } from 'lucide-react';
@@ -46,7 +41,6 @@ const NAV_GROUPS: NavGroup[] = [
     icon: LayoutDashboard,
     items: [
       { label: 'Executive Overview', href: '/admin', exact: true },
-      { label: 'Staff & Roles', href: '/admin/staff' },
     ],
   },
   {
@@ -54,9 +48,8 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'Academic & Curricula',
     icon: GraduationCap,
     items: [
-      { label: 'Leadership Curricula', href: '/admin/programs', badge: '3 Programs' },
-      { label: 'Policy & Research Themes', href: '/admin/research', badge: '6 Papers' },
-      { label: 'Summits & Executive Events', href: '/admin/events', badge: 'Upcoming' },
+      { label: 'Leadership Curricula', href: '/admin/programs' },
+      { label: 'Summits & Executive Events', href: '/admin/events' },
     ],
   },
   {
@@ -65,8 +58,8 @@ const NAV_GROUPS: NavGroup[] = [
     icon: Newspaper,
     items: [
       { label: 'Articles & Releases', href: '/admin/news', exact: true },
-      { label: 'Multilingual Composer', href: '/admin/news/new', badge: 'EN/AM/OM' },
-      { label: 'Hero & Emergency Banners', href: '/admin/banners', badge: 'Alerts' },
+      { label: 'Multilingual Composer', href: '/admin/news/new' },
+      { label: 'Hero & Page Banners', href: '/admin/banners' },
     ],
   },
   {
@@ -81,14 +74,13 @@ const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
-    id: 'campus',
-    label: 'Campus & Smart AI',
-    icon: MapPin,
+    id: 'media',
+    label: 'Media Hub',
+    icon: ImageIcon,
     items: [
-      { label: 'Sululta Campus Facilities', href: '/admin/campus', badge: 'GIS' },
-      { label: 'Steward AI & FAQ Engine', href: '/admin/faq', badge: 'Agent' },
-      { label: 'Media Hub (Photos / Social)', href: '/admin/gallery' },
+      { label: 'Gallery & Social', href: '/admin/gallery' },
       { label: 'Cloud Storage Assets', href: '/admin/media' },
+      { label: 'Steward AI & FAQ', href: '/admin/faq' },
     ],
   },
   {
@@ -96,7 +88,7 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'Security & Compliance',
     icon: ShieldAlert,
     items: [
-      { label: 'System Audit Trail', href: '/admin/audit', badge: 'Immutable' },
+      { label: 'System Audit Trail', href: '/admin/audit' },
     ],
   },
 ];
@@ -110,7 +102,7 @@ export function AdminSidebar() {
     academic: true,
     editorial: true,
     institutional: true,
-    campus: true,
+    media: true,
     governance: true,
   });
 
@@ -190,9 +182,7 @@ export function AdminSidebar() {
               <Sparkles className="w-3 h-3" /> Signed in as
             </span>
             {baseRole === 'super_admin' && (
-              <Link href="/admin/staff" className="text-[#C9A84C] hover:underline">
-                Roles &rarr;
-              </Link>
+              <span className="text-white/40">Role preview</span>
             )}
           </div>
           {baseRole === 'super_admin' ? (

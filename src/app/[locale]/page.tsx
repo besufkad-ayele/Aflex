@@ -1,8 +1,8 @@
-import { copy, getLocale, locales } from "@/lib/i18n";
+import { activeLocales, copy, getLocale } from "@/lib/i18n";
 import LocalizedHomeClient from "./page-client";
 
-export function generateStaticParams() { 
-  return locales.map((locale) => ({ locale })); 
+export function generateStaticParams() {
+  return activeLocales.map((locale) => ({ locale }));
 }
 
 interface LocalizedHomeProps {

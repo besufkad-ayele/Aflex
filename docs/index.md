@@ -21,6 +21,10 @@ This documentation is the working source of truth for the AFLEX Academy redesign
 - [Contact, Procurement & Scholarship](contact-and-extended.md)
 - [Campus Locator](campus-locator.md)
 
+## Full website analysis (Dec 2026)
+
+- [Analysis pack index](analysis/README.md) — public site, dashboard, performance, static vs dynamic, UX states, roadmap
+
 ## Documentation rule
 
 Page specs describe what a route needs. Standards describe how it must be implemented. When content is missing from AFLEX, document the gap and do not manufacture a replacement fact.

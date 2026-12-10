@@ -6,11 +6,11 @@ import { ProgramsListView } from "@/components/programs-list-view";
 import { ProgramsResearchImpact } from "@/components/programs-research-impact";
 import { PanAfricanismResearch } from "@/components/pan-africanism-research";
 import { ResearchThemesSection } from "@/components/research-themes-section";
-import { copy, getLocale, locales } from "@/lib/i18n";
+import { copy, getLocale, activeLocales } from "@/lib/i18n";
 import { getPublishedPrograms } from "@/lib/cms/public-content";
 
 export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
+  return activeLocales.map((locale) => ({ locale }));
 }
 
 interface LocalizedProgramsProps {

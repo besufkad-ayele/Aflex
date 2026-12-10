@@ -1,8 +1,8 @@
 import CampusLocator from "@/app/campus-locator/page";
-import { getLocale, locales } from "@/lib/i18n";
+import { getLocale, activeLocales } from "@/lib/i18n";
 
 export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
+  return activeLocales.map((locale) => ({ locale }));
 }
 
 interface PageProps {

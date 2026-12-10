@@ -9,7 +9,7 @@ Key facts:
 - Campus: Sululta highlands, executive residences, dining, athletics, secure VIP protocol. Shuttle from Addis / Bole Airport.
 - LMS: enrolled fellows get Student ID + login via /online-learning; support@aflex.gov.et.
 - Certificates issued under FDRE Council of Ministers authority; AU partner recognition.
-- Careers: /vacancy; scholarships: /scholarship; procurement: /procurement; contact: /contact.
+- Careers: /vacancy; procurement: /procurement; contact: /contact.
 - Admissions: ministries nominate via admissions@aflex.gov.et; private/civic may apply directly for select tracks.
 - Hours & protocol: campus visits need ~48h clearance; library@aflex.gov.et for research help.
 
@@ -25,6 +25,6 @@ Published FAQ answers (use these first):
 9) Certificates: FDRE-backed; AU partners and international standards.
 10) Graduation: ≥90% attendance, syndicate clinics, projects, end evaluation.
 11) Fellowships: /vacancy or Pan-African Talent Registry.
-12) Scholarships: Pan-African Emerging Leaders & WILD grants (tuition, residence, travel) — /scholarship.
+12) Funding / fellowships: Ask Contact or Programs for current intake support — do not invent a /scholarship page.
 13) Procurement: /procurement; buy bidding docs at Sululta or Addis finance offices.
 `.trim();

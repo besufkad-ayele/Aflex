@@ -1,23 +1,31 @@
-import Link from "next/link";
-import { EmptyState, PageFrame } from "@/components/page-primitives";
-import { copy, getLocale, locales } from "@/lib/i18n";
+import { redirect } from "next/navigation";
+import { activeLocales, getLocale } from "@/lib/i18n";
 
-const pageNames: Record<string, string> = {
-  gallery: "Media Hub",
-  media: "Media Hub",
-  catalog: "Training Catalog",
-  vacancy: "Careers at AFLEX",
-  contact: "Contact Us",
-  procurement: "Procurement",
-  scholarship: "Scholarships & Fellowships",
-  "online-learning": "Online Learning & LMS",
-  library: "Library & Repository",
-  faq: "Frequently Asked Questions",
-};
+/**
+ * Locale-prefixed routes without a dedicated page used to show empty "translation
+ * in preparation" stubs and made language switching feel broken.
+ * Redirect to the real unprefixed page; shell language comes from the locale cookie.
+ */
+const knownSlugs = [
+  "gallery",
+  "media",
+  "catalog",
+  "vacancy",
+  "contact",
+  "procurement",
+  "online-learning",
+  "library",
+  "faq",
+  "events",
+  "about",
+  "programs",
+  "news",
+  "campus-locator",
+] as const;
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) =>
-    Object.keys(pageNames).map((slug) => ({ locale, slug: [slug] }))
+  return activeLocales.flatMap((locale) =>
+    knownSlugs.map((slug) => ({ locale, slug: [slug] }))
   );
 }
 
@@ -27,39 +35,7 @@ interface LocalizedSlugProps {
 
 export default async function LocalizedPage({ params }: LocalizedSlugProps) {
   const { locale: rawLocale, slug } = await params;
-  const locale = getLocale(rawLocale);
-  const page = pageNames[slug[0]] ?? "AFLEX";
-  const labels = copy[locale].nav;
-
-  return (
-    <PageFrame
-      active={page}
-      locale={locale}
-      crumb={page}
-      title={page}
-      intro={`${labels[1]} · ${copy[locale].about.intro}`}
-    >
-      <section className="section">
-        <div className="container narrow-content">
-          <span className="eyebrow">{copy[locale].home.close}</span>
-          <h2>{copy[locale].home.programsTitle}</h2>
-          <p className="lead">{copy[locale].home.programsCopy}</p>
-          <EmptyState
-            title="Full translation in preparation"
-            copy="This page is available in your language route. AFLEX editorial review is required before the complete localized content is published."
-            href={`/${locale}`}
-            label="Return to the localized home"
-          />
-          <div style={{ marginTop: "24px", display: "flex", gap: "16px", flexWrap: "wrap" }}>
-            <Link className="button button-outline" href={`/${locale}/about`}>
-              <span>{labels[1]}</span> <span>↗</span>
-            </Link>
-            <Link className="button button-primary" href={`/${locale}/programs`}>
-              <span>{copy[locale].programs.eyebrow}</span> <span>↗</span>
-            </Link>
-          </div>
-        </div>
-      </section>
-    </PageFrame>
-  );
+  getLocale(rawLocale); // validate
+  const target = `/${slug.join("/")}`;
+  redirect(target);
 }

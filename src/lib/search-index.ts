@@ -19,5 +19,4 @@ export const searchIndex = [
   { type: "Vacancy", title: "Head of Campus Hospitality & Executive Logistics", description: "Supervise executive lodging villas, catering, and campus facilities.", keywords: "hospitality facilities manager sululta lodging catering", href: "/vacancy/chief-facilities-hospitality-manager" },
   { type: "Services", title: "Contact Us", description: "Program inquiries, partnerships, visits, and general questions.", keywords: "contact email address visit inquiry helpdesk", href: "/contact" },
   { type: "Services", title: "Procurement", description: "Official notices and bid documents.", keywords: "tender supplier bid finance legal", href: "/procurement" },
-  { type: "Services", title: "Scholarships & Fellowships", description: "Opportunities that make leadership learning more accessible.", keywords: "scholarship fellowship application women leaders", href: "/scholarship" },
 ];

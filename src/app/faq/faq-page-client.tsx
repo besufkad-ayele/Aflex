@@ -82,8 +82,8 @@ const STATIC_FAQS: FAQItem[] = [
   {
     id: "faq-12",
     category: "Careers & Fellowships",
-    question: "Are there scholarship opportunities for candidates from other African countries?",
-    answer: "Yes. AFLEX offers Pan-African Emerging Leaders Fellowships and Project WILD leadership grants that cover full tuition, residential accommodation in Sululta, and travel stipends for qualified international African candidates. Visit /scholarship for active intake deadlines."
+    question: "Are there fellowship or funding opportunities for candidates from other African countries?",
+    answer: "AFLEX periodically supports Pan-African Emerging Leaders and Project WILD participants with residential learning in Sululta. Current intake windows and eligibility are published through Programs and Contact — there is no standalone scholarship portal on this site."
   },
   {
     id: "faq-13",

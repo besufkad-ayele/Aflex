@@ -5,7 +5,15 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { copy, getLocale, localeNames, locales, type Locale } from "@/lib/i18n";
+import {
+  activeLocales,
+  copy,
+  getActiveLocale,
+  getLocale,
+  localeNames,
+  localeSwitchHref,
+  type Locale,
+} from "@/lib/i18n";
 import { search as searchSite } from "@/lib/search";
 import { newsArticles } from "@/lib/news-data";
 import { BrandLogo } from "@/components/brand-logo";
@@ -71,8 +79,7 @@ function resolveActiveNav(pathname: string, fallback = "Home"): string {
   if (
     path.startsWith("/programs") ||
     path.startsWith("/catalog") ||
-    path.startsWith("/online-learning") ||
-    path.startsWith("/scholarship")
+    path.startsWith("/online-learning")
   ) {
     return "Programs";
   }
@@ -82,18 +89,10 @@ function resolveActiveNav(pathname: string, fallback = "Home"): string {
   return fallback;
 }
 
-function browserLocale(): Locale {
-  const languages =
-    typeof navigator === "undefined"
-      ? []
-      : navigator.languages.length
-      ? navigator.languages
-      : [navigator.language];
-  for (const language of languages) {
-    const code = language.toLowerCase().split("-")[0];
-    if (locales.includes(code as Locale)) return code as Locale;
-  }
-  return "en";
+function readLocaleCookie(): Locale | null {
+  if (typeof document === "undefined") return null;
+  const saved = document.cookie.match(/(?:^|; )aflex-locale=([^;]+)/)?.[1];
+  return saved ? getLocale(saved) : null;
 }
 
 // ─── Dropdown panel sub-components ──────────────────────────────────────────
@@ -399,6 +398,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
   const [searchQuery, setSearchQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [cookieLocale, setCookieLocale] = useState<Locale | null>(null);
   // Desktop hover-dropdown
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   // Mobile accordion
@@ -412,12 +412,15 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
 
   const pathname = usePathname();
   const router = useRouter();
-  const currentLocale = getLocale(locale);
   const hasLocalePath = localeCodes.test(pathname.replace(/^\//, ""));
-  const localized = hasLocalePath;
+  const pathLocale = hasLocalePath
+    ? getLocale(pathname.replace(/^\//, "").split("/")[0])
+    : null;
+  // Path wins; otherwise cookie (for unprefixed pages); otherwise prop.
+  const currentLocale = getActiveLocale(pathLocale ?? cookieLocale ?? locale);
+  const localized = hasLocalePath && currentLocale !== "en";
   const localPath = pathname.replace(/^\/(en|am|om|so|ti|sw|ha|yo)/, "") || "/";
   const route = (path: string) => (localized ? `/${currentLocale}${path}` : path);
-  const localePath = (nextLocale: Locale) => `/${nextLocale}${localPath}`;
   const labels = copy[currentLocale].nav;
   const utility = copy[currentLocale].utility;
   const activeNav = resolveActiveNav(pathname, active);
@@ -431,21 +434,10 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
     setMenuOpen(false);
   }, [pathname]);
 
-  useEffect(() => { setMounted(true); }, []);
-
-  // Apply saved/browser locale once on first English (non-prefixed) visit.
-  // Do not re-run on every pathname change — that caused thrashing between routes.
   useEffect(() => {
-    if (!mounted || hasLocalePath) return;
-    const saved = document.cookie.match(/(?:^|; )aflex-locale=([^;]+)/)?.[1];
-    const preferred = getLocale(saved || browserLocale());
-    if (preferred === "en") return;
-    const target = `/${preferred}${localPath === "/" ? "" : localPath}` || `/${preferred}`;
-    if (pathname === target) return;
-    router.replace(target);
-    // intentionally omit pathname from deps — one-shot locale bootstrap
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mounted, hasLocalePath, router]);
+    setMounted(true);
+    setCookieLocale(readLocaleCookie());
+  }, []);
 
   // Escape / outside click closes menus
   useEffect(() => {
@@ -502,15 +494,21 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
   const chooseLocale = async (
     event: React.MouseEvent<HTMLAnchorElement>,
     nextLocale: Locale,
-    href: string
   ) => {
     event.preventDefault();
+    const href = localeSwitchHref(nextLocale, pathname);
     await fetch("/api/locale", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ locale: nextLocale }),
     });
-    router.push(href);
+    setCookieLocale(nextLocale);
+    if (href !== pathname) {
+      router.push(href);
+    } else {
+      // Stay on the same page — only language/chrome changes.
+      router.refresh();
+    }
   };
 
   const searchResults = searchQuery.trim()
@@ -870,11 +868,11 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
             </div>
 
             <div className="mobile-language">
-              {locales.map((code) => (
+              {activeLocales.map((code) => (
                 <Link
                   key={code}
-                  href={localePath(code)}
-                  onClick={(event) => chooseLocale(event, code, localePath(code))}
+                  href={localeSwitchHref(code, pathname)}
+                  onClick={(event) => chooseLocale(event, code)}
                   className={currentLocale === code ? "language active" : "language"}
                   lang={code}
                 >
@@ -890,11 +888,11 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
                 {currentLocale === "am" ? "አማ" : currentLocale.toUpperCase()}
               </summary>
               <div>
-                {locales.map((code) => (
+                {activeLocales.map((code) => (
                   <Link
                     key={code}
-                    href={localePath(code)}
-                    onClick={(event) => chooseLocale(event, code, localePath(code))}
+                    href={localeSwitchHref(code, pathname)}
+                    onClick={(event) => chooseLocale(event, code)}
                     lang={code}
                   >
                     {localeNames[code]}
@@ -1069,7 +1067,6 @@ export function SiteFooter() {
             <Link href="/library">Library &amp; Repository</Link>
             <Link href="/vacancy">Careers &amp; Vacancies</Link>
             <Link href="/catalog">Training Catalog</Link>
-            <Link href="/scholarship">Scholarships &amp; Grants</Link>
             <Link href="/procurement">Procurement</Link>
             <Link href="/campus-locator">Campus Locator</Link>
             <Link href="/faq">FAQ &amp; Help Center</Link>

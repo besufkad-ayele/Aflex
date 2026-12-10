@@ -1,12 +1,12 @@
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
-import { copy, getLocale, locales } from "@/lib/i18n";
+import { copy, getLocale, activeLocales } from "@/lib/i18n";
 import { AboutCampusSlideshow } from "@/components/about-campus-slideshow";
 import { AboutCeoMessage } from "@/components/about-ceo-message";
 import { AboutHeroSection } from "@/components/about-hero-section";
 import { AboutLeadershipSection } from "@/components/about-leadership-section";
 
 export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
+  return activeLocales.map((locale) => ({ locale }));
 }
 
 interface PageProps {

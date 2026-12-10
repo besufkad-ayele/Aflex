@@ -106,7 +106,7 @@ export async function POST(request: Request) {
 
   const prompt = `${transcript ? `Recent conversation:\n${transcript}\n\n` : ""}Visitor question: ${message}
 
-Reply as the Sululta Steward in 2–5 short paragraphs or bullet points max. Offer one relevant next step (link path like /contact, /programs, /vacancy, /scholarship, /campus-locator) when helpful.`;
+Reply as the Sululta Steward in 2–5 short paragraphs or bullet points max. Offer one relevant next step (link path like /contact, /programs, /vacancy, /campus-locator) when helpful.`;
 
   let lastError: unknown;
 

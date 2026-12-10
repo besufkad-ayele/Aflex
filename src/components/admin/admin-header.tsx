@@ -138,13 +138,12 @@ export function AdminHeader() {
         </div>
 
         {/* Current Role Profile Pill */}
-        <Link
-          href="/admin/staff"
-          className="flex items-center gap-2.5 px-2.5 py-1 rounded-[2px] bg-[#010e21] border border-white/15 hover:border-[#C9A84C]/60 transition-colors group"
-          title="Switch role view in the Staff Matrix"
+        <div
+          className="flex items-center gap-2.5 px-2.5 py-1 rounded-[2px] bg-[#010e21] border border-white/15"
+          title={roleConfig.title}
         >
           <div className="text-right hidden sm:block">
-            <div className="font-medium text-white text-xs leading-none group-hover:text-[#C9A84C] transition-colors">
+            <div className="font-medium text-white text-xs leading-none">
               {roleConfig.name}
             </div>
             <div className="font-mono text-[9px] text-[#C9A84C] uppercase tracking-wider mt-0.5">
@@ -154,7 +153,7 @@ export function AdminHeader() {
           <div className="w-7 h-7 rounded-[2px] bg-[#024696] border border-[#C9A84C]/50 flex items-center justify-center font-mono text-[11px] font-bold text-white">
             {roleConfig.avatarInitials}
           </div>
-        </Link>
+        </div>
       </div>
     </header>
   );

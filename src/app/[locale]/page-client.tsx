@@ -9,6 +9,13 @@ import { HomeEventsStrip } from "@/components/home-events-strip";
 import { useEffect, useRef, useState } from "react";
 import type { Locale, LocaleCopy } from "@/lib/i18n";
 
+const CAMPUS_VIDEOS = [
+  { src: "/videos/home_hero_video.mp4", label: "Campus arrival" },
+  { src: "/videos/continue_to_the_second_set.mp4", label: "Learning halls" },
+  { src: "/videos/generate_another_video_use_all.mp4", label: "Courtyard life" },
+  { src: "/videos/Use_the_provided_room_view_pho (1).mp4", label: "Residential wing" },
+] as const;
+
 interface LocalizedHomeClientProps {
   locale: Locale;
   text: LocaleCopy["home"];
@@ -105,9 +112,10 @@ const newsItems = [
 ];
 
 export default function LocalizedHomeClient({ locale, text }: LocalizedHomeClientProps) {
-  const campusVideoRef = useRef<HTMLDivElement>(null);
   const voicesTouchStartX = useRef<number | null>(null);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [heroVideoReady, setHeroVideoReady] = useState(false);
+  const [campusSlide, setCampusSlide] = useState(0);
 
   const prevTestimonial = () => {
     setActiveTestimonial((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
@@ -131,23 +139,41 @@ export default function LocalizedHomeClient({ locale, text }: LocalizedHomeClien
   };
   
   useEffect(() => {
-    const container = campusVideoRef.current;
-    if (!container) return;
-    
-    let scrollPosition = 0;
-    const scrollSpeed = 0.5;
-    
-    const autoScroll = () => {
-      scrollPosition += scrollSpeed;
-      if (scrollPosition >= container.scrollWidth / 2) {
-        scrollPosition = 0;
-      }
-      container.scrollLeft = scrollPosition;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
+    let cancelled = false;
+    const enableHeroVideo = () => {
+      if (!cancelled) setHeroVideoReady(true);
     };
-    
-    const interval = setInterval(autoScroll, 30);
-    
-    return () => clearInterval(interval);
+
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof idleWindow.requestIdleCallback === "function") {
+      const id = idleWindow.requestIdleCallback(enableHeroVideo, { timeout: 1800 });
+      return () => {
+        cancelled = true;
+        idleWindow.cancelIdleCallback?.(id);
+      };
+    }
+
+    const timer = globalThis.setTimeout(enableHeroVideo, 900);
+    return () => {
+      cancelled = true;
+      globalThis.clearTimeout(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+    const timer = window.setInterval(() => {
+      setCampusSlide((prev) => (prev + 1) % CAMPUS_VIDEOS.length);
+    }, 8000);
+    return () => window.clearInterval(timer);
   }, []);
   
   return (
@@ -155,9 +181,30 @@ export default function LocalizedHomeClient({ locale, text }: LocalizedHomeClien
       <SiteHeader locale={locale} />
       <main id="main-content">
         <section className="hero video-hero">
-          <video className="hero-video" autoPlay muted loop playsInline>
-            <source src="/videos/home_hero_video.mp4" type="video/mp4" />
-          </video>
+          {/* Poster paints first for LCP; video loads after idle. */}
+          <div
+            className="hero-video hero-video-poster"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.2)), url('/images/pan1.jpg')",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+            aria-hidden="true"
+          />
+          {heroVideoReady && (
+            <video
+              className="hero-video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/images/pan1.jpg"
+            >
+              <source src="/videos/home_hero_video.mp4" type="video/mp4" />
+            </video>
+          )}
           <div className="hero-overlay" />
           <div className="container hero-content" lang={locale}>
             <span className="eyebrow hero-eyebrow hero-enter">{text.eyebrow}</span>
@@ -318,27 +365,34 @@ export default function LocalizedHomeClient({ locale, text }: LocalizedHomeClien
 
         <ResearchPolicySection locale={locale} />
         
-        {/* Sululta Campus Video Section */}
+        {/* Sululta Campus Video Section — one active video at a time */}
         <section className="campus-video-section" id="campus">
-          <div className="campus-video-scroll" ref={campusVideoRef}>
-            <video autoPlay muted loop playsInline className="campus-video-item">
-              <source src="/videos/home_hero_video.mp4" type="video/mp4" />
+          <div className="campus-video-scroll campus-video-single">
+            <video
+              key={CAMPUS_VIDEOS[campusSlide].src}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/images/pan1.jpg"
+              className="campus-video-item campus-video-item-active"
+            >
+              <source src={CAMPUS_VIDEOS[campusSlide].src} type="video/mp4" />
             </video>
-            <video autoPlay muted loop playsInline className="campus-video-item">
-              <source src="/videos/continue_to_the_second_set.mp4" type="video/mp4" />
-            </video>
-            <video autoPlay muted loop playsInline className="campus-video-item">
-              <source src="/videos/generate_another_video_use_all.mp4" type="video/mp4" />
-            </video>
-            <video autoPlay muted loop playsInline className="campus-video-item">
-              <source src="/videos/Use_the_provided_room_view_pho (1).mp4" type="video/mp4" />
-            </video>
-            <video autoPlay muted loop playsInline className="campus-video-item">
-              <source src="/videos/home_hero_video.mp4" type="video/mp4" />
-            </video>
-            <video autoPlay muted loop playsInline className="campus-video-item">
-              <source src="/videos/continue_to_the_second_set.mp4" type="video/mp4" />
-            </video>
+            <div className="campus-video-controls" aria-label="Campus film stills">
+              {CAMPUS_VIDEOS.map((clip, index) => (
+                <button
+                  key={clip.src}
+                  type="button"
+                  className={index === campusSlide ? "is-active" : undefined}
+                  aria-pressed={index === campusSlide}
+                  onClick={() => setCampusSlide(index)}
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="campus-copy-overlay">

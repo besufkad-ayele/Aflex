@@ -16,7 +16,7 @@ const SUGGESTIONS = [
   "Who can enroll in AFLEX programs?",
   "How do ministries nominate delegates?",
   "How do I get to Sululta campus?",
-  "Are there scholarships for African candidates?",
+  "How do African candidates apply to programs?",
   "How do I apply for a research fellowship?",
 ];
 
@@ -49,7 +49,7 @@ export function FaqStewardAgent() {
       id: "welcome",
       role: "assistant",
       content:
-        "I am the Sululta Steward — AFLEX’s highland knowledge guide. Ask about admissions, campus life, LMS access, scholarships, or careers. I answer from Academy guidance.",
+        "I am the Sululta Steward — AFLEX’s highland knowledge guide. Ask about admissions, campus life, LMS access, or careers. I answer from Academy guidance.",
     },
   ]);
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -121,7 +121,7 @@ export function FaqStewardAgent() {
           </h2>
           <p>
             A creative institutional agent grounded in AFLEX FAQs — admissions, campus protocol,
-            LMS, scholarships, and careers. Prefer a human? Jump to Contact anytime.
+            LMS access, and careers. Prefer a human? Jump to Contact anytime.
           </p>
           <ul className="steward-traits">
             <li>Grounded in published Academy guidance</li>
@@ -206,7 +206,7 @@ export function FaqStewardAgent() {
                   id="steward-input"
                   value={input}
                   onChange={(event) => setInput(event.target.value)}
-                  placeholder="Ask about admissions, campus, LMS, scholarships…"
+                  placeholder="Ask about admissions, campus, LMS, careers…"
                   disabled={busy}
                   maxLength={1200}
                   autoComplete="off"

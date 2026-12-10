@@ -12,9 +12,7 @@ import {
   ShieldCheck, 
   Database,
   RefreshCw,
-  BookOpen,
   Calendar,
-  MapPin,
   Bot,
   Sparkles,
   Check
@@ -118,28 +116,12 @@ export default function AdminDashboardPage() {
       icon: FileText,
     },
     {
-      title: 'Policy & Research',
-      count: counts.research,
-      label: 'Continental Working Papers',
-      href: '/admin/research',
-      newHref: '/admin/research',
-      icon: BookOpen,
-    },
-    {
       title: 'Executive Summits',
       count: counts.events,
       label: 'Upcoming Leadership Forums',
       href: '/admin/events',
       newHref: '/admin/events',
       icon: Calendar,
-    },
-    {
-      title: 'Campus Facilities',
-      count: 0,
-      label: 'Sululta GIS Points',
-      href: '/admin/campus',
-      newHref: '/admin/campus',
-      icon: MapPin,
     },
     {
       title: 'Steward AI & FAQ',
