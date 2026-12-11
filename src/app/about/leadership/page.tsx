@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
 import { OrgHierarchySection } from "@/components/org-hierarchy-section";
@@ -67,14 +68,25 @@ export default function LeadershipDirectoryPage() {
               <div className="leadership-published-grid">
                 {seniorExecutives.map((person) => (
                   <article key={person.id} className="leadership-published-card">
-                    <span className="mono">{person.badge}</span>
-                    <h3>{person.name}</h3>
-                    <p>{person.role}</p>
-                    {person.externalUrl ? (
-                      <a href={person.externalUrl} target="_blank" rel="noopener noreferrer">
-                        Official profile ↗
-                      </a>
-                    ) : null}
+                    <div className="leadership-published-photo">
+                      <Image
+                        src={person.image}
+                        alt={person.name}
+                        fill
+                        sizes="(max-width: 900px) 96px, 120px"
+                        style={{ objectFit: "cover" }}
+                      />
+                    </div>
+                    <div className="leadership-published-copy">
+                      <span className="mono">{person.badge}</span>
+                      <h3>{person.name}</h3>
+                      <p>{person.role}</p>
+                      {person.externalUrl ? (
+                        <a href={person.externalUrl} target="_blank" rel="noopener noreferrer">
+                          Official profile ↗
+                        </a>
+                      ) : null}
+                    </div>
                   </article>
                 ))}
               </div>

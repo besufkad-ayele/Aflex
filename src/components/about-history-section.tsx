@@ -1,12 +1,62 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { aflexStoryMilestones, ceoHistory } from "@/lib/aflex-history-data";
 
+function useHistoryReveal<T extends HTMLElement>() {
+  const ref = useRef<T | null>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+
+    const show = () => node.classList.add("is-visible");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      show();
+      return;
+    }
+
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) {
+      requestAnimationFrame(show);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          show();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return ref;
+}
+
 export function AboutHistorySection() {
+  const sectionRef = useHistoryReveal<HTMLElement>();
+
   return (
-    <section className="about-history-section" id="history" aria-labelledby="aflex-history-heading">
+    <section
+      ref={sectionRef}
+      className="about-history-section about-history-reveal"
+      id="history"
+      aria-labelledby="aflex-history-heading"
+    >
       <div className="container">
-        <div className="about-history-intro">
+        <div
+          className="about-history-intro about-history-anim"
+          style={{ ["--history-delay" as string]: "0ms" }}
+        >
           <span className="eyebrow">OUR STORY & LEADERSHIP ERA</span>
           <h2 id="aflex-history-heading">
             From a national academy to Africa&apos;s
@@ -21,7 +71,11 @@ export function AboutHistorySection() {
         <div className="about-history-layout">
           <div className="about-timeline" aria-label="AFLEX institutional timeline">
             {aflexStoryMilestones.map((item, index) => (
-              <article key={item.id} className="about-timeline-item">
+              <article
+                key={item.id}
+                className="about-timeline-item about-history-anim"
+                style={{ ["--history-delay" as string]: `${120 + index * 90}ms` }}
+              >
                 <div className="about-timeline-rail" aria-hidden="true">
                   <span className="about-timeline-dot" />
                   {index < aflexStoryMilestones.length - 1 ? <span className="about-timeline-line" /> : null}
@@ -44,7 +98,11 @@ export function AboutHistorySection() {
             ))}
           </div>
 
-          <aside className="about-ceo-history" aria-label="History of AFLEX chief executives">
+          <aside
+            className="about-ceo-history about-history-anim"
+            style={{ ["--history-delay" as string]: "180ms" }}
+            aria-label="History of AFLEX chief executives"
+          >
             <div className="about-ceo-history-header">
               <span className="eyebrow">CEO HISTORY</span>
               <h3>Chief executives who stewarded the Academy.</h3>

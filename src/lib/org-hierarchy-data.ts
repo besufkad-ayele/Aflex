@@ -31,6 +31,8 @@ export interface OrgRole {
   responsibilities: string[];
   /** Optional named appointee when published */
   incumbent?: string;
+  /** Optional portrait path (public/) */
+  image?: string;
   /** YouTube or other public speech / address */
   youtubeUrl?: string;
   /** External biography / official profile */
@@ -100,6 +102,7 @@ export const orgHierarchy: OrgRole[] = [
     reportsTo: null,
     level: "chief",
     incumbent: "Mohammedrafie Abaraya",
+    image: "/Mohammedrafie.jpg",
     summary:
       "Leads AFLEX’s continental mandate — incubating, empowering, and elevating African leaders across public, private, and civic sectors.",
     responsibilities: [
@@ -188,6 +191,8 @@ export const orgHierarchy: OrgRole[] = [
     tier: "leadership-development",
     reportsTo: "ceo",
     level: "lead",
+    incumbent: "Mrs. Meseret Desta",
+    image: "/about/meseret desta vice chief of acadamy leadership development.jpg",
     summary:
       "Leads general leadership development pathways for senior and emerging public leaders.",
     responsibilities: [

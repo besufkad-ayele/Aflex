@@ -413,6 +413,13 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const utilityCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pinnedMenu = useRef<string | null>(null);
+  const languagePickerRef = useRef<HTMLDetailsElement | null>(null);
+
+  const closeLanguagePicker = () => {
+    if (languagePickerRef.current) {
+      languagePickerRef.current.open = false;
+    }
+  };
 
   const pathname = usePathname();
   const router = useRouter();
@@ -436,6 +443,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
     setOpenMobileSubmenu(null);
     setOpenUtility(null);
     setMenuOpen(false);
+    closeLanguagePicker();
   }, [pathname]);
 
   useEffect(() => {
@@ -443,7 +451,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
     setCookieLocale(readLocaleCookie());
   }, []);
 
-  // Escape / outside click closes menus
+  // Escape / outside click closes menus + language picker
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -452,11 +460,18 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
         setOpenUtility(null);
         setSearchOpen(false);
         setMenuOpen(false);
+        closeLanguagePicker();
       }
     };
     const onPointerDown = (e: PointerEvent) => {
       const target = e.target as Element | null;
       if (!target) return;
+
+      // Language picker closes whenever the click is outside it
+      if (!target.closest(".language-picker")) {
+        closeLanguagePicker();
+      }
+
       if (target.closest(".site-header") || target.closest(".utility-bar") || target.closest(".nav-backdrop")) {
         return;
       }
@@ -500,6 +515,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
     nextLocale: Locale,
   ) => {
     event.preventDefault();
+    closeLanguagePicker();
     const href = localeSwitchHref(nextLocale, pathname);
     await fetch("/api/locale", {
       method: "POST",
@@ -887,7 +903,7 @@ export function SiteHeader({ active = "Home", locale = "en" }: { active?: string
           </nav>
 
           <div className="nav-actions">
-            <details className="language-picker desktop-language">
+            <details ref={languagePickerRef} className="language-picker desktop-language">
               <summary className="language active">
                 {localeShortLabel(currentLocale)}
               </summary>
